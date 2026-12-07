@@ -126,7 +126,19 @@ export class PostgresStore implements Store {
   private pool: Pool;
 
   constructor(connectionString: string) {
-    this.pool = new Pool({ connectionString, ssl: { rejectUnauthorized: false } });
+    // SSL só quando a URL pede (sslmode=require/verify-ca/verify-full).
+    // Um Postgres local (docker-compose, serviço do CI) não tem SSL e o
+    // driver falha com "The server does not support SSL connections" se
+    // SSL for forçado. Postgres gerenciado (Neon, Supabase, RDS...):
+    // acrescente ?sslmode=require à DATABASE_URL.
+    const sslmode = new URL(connectionString).searchParams.get('sslmode');
+    const ssl =
+      sslmode === 'verify-ca' || sslmode === 'verify-full'
+        ? true
+        : sslmode === 'require'
+          ? { rejectUnauthorized: false }
+          : undefined;
+    this.pool = new Pool({ connectionString, ...(ssl !== undefined ? { ssl } : {}) });
   }
 
   async init(): Promise<void> {

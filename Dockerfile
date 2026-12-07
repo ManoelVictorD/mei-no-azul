@@ -1,9 +1,14 @@
 # mei-no-azul — imagem de produção.
 # Multi-stage: build (com devDeps + ferramentas de build p/ o módulo nativo
 # better-sqlite3) -> runtime (só prod, usuário não-root, sem build tools).
+# Base Debian 13 (trixie): o bookworm acumulou CVEs HIGH/CRITICAL sem
+# correção (ex.: zlib CVE-2023-45853, will_not_fix) — ver THREAT-MODEL §6.
+# A imagem final NÃO leva npm/corepack: a árvore do npm embutida na imagem
+# base carrega CVEs HIGH/CRITICAL (tar, cross-spawn, brace-expansion...) e
+# o runtime só precisa do node. Pacotes do SO são atualizados no build.
 # Nenhum segredo na imagem: credenciais só por variável de ambiente.
 
-FROM node:20-bookworm-slim AS build
+FROM node:20-trixie-slim AS build
 WORKDIR /app
 # Ferramentas de build: só no estágio de build, para compilar o
 # better-sqlite3 caso não haja prebuild para a plataforma.
@@ -20,9 +25,16 @@ COPY web ./web
 RUN npm --prefix web run build
 RUN npm prune --omit=dev
 
-FROM node:20-bookworm-slim AS runtime
+FROM node:20-trixie-slim AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
+# Atualiza os pacotes do SO (corrige as CVEs com fix disponível) e remove
+# o npm/corepack embutido na imagem base (árvore com CVEs HIGH/CRITICAL
+# que o runtime não usa — o app roda só com `node dist/index.js`).
+RUN apt-get update && apt-get upgrade -y \
+  && rm -rf /var/lib/apt/lists/* \
+  && rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack \
+  && rm -f /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
 COPY package.json package-lock.json ./
 COPY --from=build /app/node_modules ./node_modules
 COPY --from=build /app/dist ./dist

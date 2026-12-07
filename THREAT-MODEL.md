@@ -104,11 +104,11 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 
 ## 5. Exceções registradas
 
-### E1 — Postgres com `ssl: { rejectUnauthorized: false }` (B3)
+### E1 — Postgres com `ssl: { rejectUnauthorized: false }` só em `sslmode=require` (B3)
 - **Item:** B3 — TLS com certificado válido na conexão com o banco.
-- **Motivo:** em hospedagem gerenciada de Postgres o certificado pode ser autoassinado; `rejectUnauthorized: false` evita quebrar a conexão em ambientes com CA própria. A conexão continua criptografada (TLS) — só não valida a cadeia.
-- **Risco aceito:** MITM na conexão app↔banco se a rede for comprometida e o atacante apresentar certificado falso. Em produção com banco na mesma rede privada (Docker Compose), o risco é baixo.
-- **Gatilho de revisita:** ao migrar o banco para provedor gerenciado com CA pública.
+- **Motivo:** SSL só é ativado quando a `DATABASE_URL` pede (`?sslmode=require`, `verify-ca` ou `verify-full`). Com `sslmode=require`, o certificado do banco gerenciado pode ser autoassinado e `rejectUnauthorized: false` evita quebrar a conexão; a conexão continua criptografada (TLS) — só não valida a cadeia. Com `verify-ca`/`verify-full` a cadeia É validada (`ssl: true`). Sem `sslmode` (Postgres local, docker-compose, CI) não há SSL — um Postgres sem SSL recusa conexão SSL ("The server does not support SSL connections", visto no CI em 07/12/2026).
+- **Risco aceito:** MITM na conexão app↔banco se a rede for comprometida e o atacante apresentar certificado falso, só quando `sslmode=require` for usado. Em produção com banco na mesma rede privada (Docker Compose), o risco é baixo.
+- **Gatilho de revisita:** ao migrar o banco para provedor gerenciado com CA pública (usar `sslmode=verify-full`).
 - **Prazo máximo:** 2027-03-31.
 
 ### E2 — Sem SBOM na release (A25, P2)
@@ -148,10 +148,8 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 
 ## 6. Pendências de ativação no GitHub (pós-push)
 
-Após o primeiro push, ativar via API e registrar o resultado aqui:
-
-- [ ] Dependabot alerts + security updates (A4)
-- [ ] Secret scanning + push protection (A5)
-- [ ] Branch protection no main exigindo os status checks do CI, sem exigir PR (A15)
-- [ ] Verificar o primeiro run do CI verde no main (A12)
+- [x] Dependabot alerts + security updates (A4) — ativados via API em 07/12/2026, verificados (`dependabot_security_updates=enabled`, endpoint de alertas HTTP 200).
+- [x] Secret scanning + push protection (A5) — ativados via API em 07/12/2026, verificados (`secret_scanning=enabled push_protection=enabled`).
+- [ ] Branch protection no main exigindo os status checks do CI, sem exigir PR (A15) — pendente: a API do token não expõe a configuração; ativar no painel do repositório (Settings → Branches).
+- [ ] Verificar o primeiro run do CI verde no main (A12) — em andamento em 07/12/2026: corrigidos no CI o Gitleaks (senhas de teste), o `node:sqlite` (trocado por `better-sqlite3` 12.4.1, compatível com Node 20), o vitest 2.1.9 (trocado por 4.1.12 — tinypool CRITICAL), o `api.pg.test.ts` ausente, o SSL forçado no Postgres (agora só com `sslmode`) e a imagem Docker (base trixie + `apt upgrade` + remoção do npm embutido). Verificar o run após o push das correções.
 - [ ] `npm audit` local bloqueado pelo proxy do sandbox (o endpoint de auditoria do registry é negado pela política `zz_managed_internal_spaces_package_registries`); o CI no GitHub Actions é o ponto de enforcement — verificar o job de auditoria no primeiro run.

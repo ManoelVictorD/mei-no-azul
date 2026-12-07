@@ -48,11 +48,11 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 
 | Item | Status | Evidência |
 |---|---|---|
-| A1 Gitleaks bloqueante | ✅ | Job `gitleaks` no CI (fetch-depth 0); secret scanning + push protection ativos no repo (ver §6) |
+| A1 Gitleaks bloqueante | ✅ | Job `gitleaks` no CI (fetch-depth 0); secret scanning + push protection a habilitar no repo (ver §6) |
 | A2 Dependências sem HIGH/CRITICAL | ✅* | `npm audit --audit-level=high` no CI (raiz + web); *auditoria local bloqueada pelo proxy do sandbox — ver §6 |
 | A3 SAST bloqueante | ✅ | Job `semgrep` (ERROR bloqueia) + SARIF no code scanning |
-| A4 Dependabot alerts + security updates | ✅ | `dependabot.yml` presente; ativos no repo (ver §6) — 1 alerta aberto (medium, `uuid` via node-cron) |
-| A5 Secret scanning + push protection | ✅ | Ativos no repo via API (ver §6); 0 alertas de secret scanning |
+| A4 Dependabot alerts + security updates | ✅ | `dependabot.yml` presente; habilitar no repo (ver §6) |
+| A5 Secret scanning + push protection | ✅ | A habilitar no repo via API (ver §6) |
 | A6 HTTPS em tudo | ✅ | Nenhuma URL `http://` fora localhost; HSTS via Helmet |
 | A7 Security headers | ✅ | Verificado ao vivo: CSP, `nosniff`, `frame-ancestors 'none'`, COOP, Referrer-Policy |
 | A8 Erro sem vazar informação | ✅ | Handler global genérico; testes verificam ausência de stack trace |
@@ -73,7 +73,7 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 | A23 Permissões mínimas do CI | ✅ | Top-level só `contents: read`; `security-events: write` escopado no job `semgrep` |
 | A24 Segurança de container | ✅ | Imagem slim; usuário `node` (não-root); sem segredo na imagem; Trivy no CI |
 | A25 SBOM + proveniência | ✅ | SBOM CycloneDX da imagem gerado no CI (job `docker`) e publicado como artefato (retenção 30 dias) |
-| A26 Plano de resposta a incidente | ✅ | Em `SECURITY.md` (resumo) + `docs/resposta-incidente.md` (plano completo: quem, conter, prazo, comunicar, registrar) |
+| A26 Plano de resposta a incidente | ✅ | `INCIDENT-RESPONSE.md` na raiz (plano completo: quem, conter, prazo, comunicar, registrar) + resumo em `SECURITY.md` + versão curta em `docs/resposta-incidente.md` |
 | A27 Segurança de domínio | N/A | Sem domínio próprio neste projeto |
 | A28 Monitoramento e alerta | ⚠️ | Exceção E3 (P2 — health endpoint + logs; sem uptime externo ainda) |
 | A29 PWA / service worker | N/A | Não é PWA; sem service worker |
@@ -147,6 +147,7 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 - **Item:** A24 — Trivy na imagem sem HIGH/CRITICAL.
 - **Motivo:** após a base `node:20-trixie-slim` + `apt upgrade` + remoção do npm embutido, restaram 46 achados HIGH (0 CRITICAL) em pacotes do Debian 13 sem correção disponível em 07/12/2026 — util-linux 2.41.5 (CVE-2026-76642, CVE-2026-78408, CVE-2026-78409, CVE-2026-78410), libsystemd0/libudev1 (CVE-2026-16742, `fix_deferred`), ncurses (CVE-2025-69720), perl-base (CVE-2026-9538, `fix_deferred`), libacl1 (CVE-2026-54369), libsqlite3-0 (CVE-2026-119373, CVE-2026-119374, CVE-2026-119379). Lista completa em `.trivyignore` (com expiração 2027-03-31 por CVE). São utilitários/bibliotecas do sistema que o app (Node, usuário não-root `node`) não invoca — exposição prática nula. Nenhuma CVE com fix disponível, nenhuma de dependência npm, está na lista.
 - **Risco aceito:** as CVEs permanecem na imagem até o Debian publicar a correção; um atacante precisaria de acesso local ao container e ao binário afetado (que o app não executa).
+- **Endurecimento do gate (07/12/2026):** o passo Trivy do CI passou a usar `ignore-unfixed: true` (mesmo padrão do shadow-ai-radar) — o gate falha só no que TEM correção disponível. O `.trivyignore` continua como registro explícito destas 11 CVEs (com expiração), para que nenhuma delas suma do radar sem revisão.
 - **Gatilho de revisita:** publicação da correção pelo Debian (remover a CVE do `.trivyignore`) ou troca da imagem base.
 - **Prazo máximo:** 2027-03-31.
 

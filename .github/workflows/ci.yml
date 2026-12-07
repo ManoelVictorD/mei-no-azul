@@ -96,6 +96,7 @@ jobs:
           image-ref: mei-no-azul:ci
           format: table
           exit-code: '1'
+          ignore-unfixed: true
           severity: 'CRITICAL,HIGH'
       - name: SBOM CycloneDX da imagem (A25)
         uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0

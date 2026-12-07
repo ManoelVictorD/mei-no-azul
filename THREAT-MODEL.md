@@ -59,10 +59,10 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 | A9 Validação de entrada | ✅ | Zod em todas as rotas; teste com data impossível, tipo errado, valor negativo |
 | A10 Resiliência a inconsistência | ✅ | Testes com dado ausente/inválido; degradação (área sem dados não entra na média) |
 | A11 Logs sem dados sensíveis | ✅ | Logger com redact de cookie/authorization; sem corpo de requisição em log |
-| A12 CI verde no main | ⏳ | Verificar após o primeiro push (ver §6) |
+| A12 CI verde no main | ✅ | Run 47812360088 (head `b7e6058`, 07/12/2026): todos os jobs success — lint+typecheck+testes+build, testes Postgres, gitleaks, Semgrep, build+Trivy; Scorecard success |
 | A13 README + SECURITY.md | ✅ | Ambos na raiz; README com roadmap |
 | A14 Dependências atualizadas, nada EOL | ✅ | Node 20+, Fastify 5, React 19, Tailwind 4 — todos suportados |
-| A15 Branch protection no main | ⏳ | Ativar após o primeiro push (status checks do CI, sem exigir PR) |
+| A15 Branch protection no main | ✅ | Ativa via API em 07/12/2026: 5 status checks obrigatórios do CI (strict), sem exigir PR |
 | A16 Dependency review em PRs | ✅ | Job `dependency-review` no CI (falha em HIGH) |
 | A17 Actions fixadas por SHA | ✅ | Todas as Actions do CI por SHA completo; imagens Docker pinadas por digest (`node:20-trixie-slim@sha256:abfb…`, `postgres:16-alpine@sha256:f2f9…`) |
 | A18 OSSF Scorecard | ✅ | Workflow `scorecard.yml` (semanal + push) |
@@ -154,6 +154,6 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 
 - [x] Dependabot alerts + security updates (A4) — ativados via API em 07/12/2026, verificados (`dependabot_security_updates=enabled`, endpoint de alertas HTTP 200).
 - [x] Secret scanning + push protection (A5) — ativados via API em 07/12/2026, verificados (`secret_scanning=enabled push_protection=enabled`).
-- [ ] Branch protection no main exigindo os status checks do CI, sem exigir PR (A15) — pendente: a API do token não expõe a configuração; ativar no painel do repositório (Settings → Branches).
-- [ ] Verificar o primeiro run do CI verde no main (A12) — em andamento em 07/12/2026: corrigidos no CI o Gitleaks (senhas de teste), o `node:sqlite` (trocado por `better-sqlite3` 12.4.1, compatível com Node 20), o vitest 2.1.9 (trocado por 4.1.12 — tinypool CRITICAL), o `api.pg.test.ts` ausente, o SSL forçado no Postgres (agora só com `sslmode`) e a imagem Docker (base trixie + `apt upgrade` + remoção do npm embutido). Verificar o run após o push das correções.
+- [x] Branch protection no main exigindo os status checks do CI, sem exigir PR (A15) — ativada via API em 07/12/2026 (PUT branches/main/protection, HTTP 200): 5 checks obrigatórios, strict, sem exigir PR.
+- [x] Verificar o primeiro run do CI verde no main (A12) — verde em 07/12/2026: run 47812360088 (head `b7e6058`), todos os jobs success; Scorecard success. Correções aplicadas até zerar: Gitleaks (senhas de teste), `node:sqlite` → `better-sqlite3` 12.4.1 (Node 20), vitest 2.1.9 → 4.1.12 (tinypool CRITICAL), `api.pg.test.ts` ausente, SSL forçado no Postgres (agora só com `sslmode`), imagem Docker (base trixie + `apt upgrade` + remoção do npm embutido + digest pin), `.trivyignore` das 11 CVEs HIGH sem fix no Debian 13 (E7), SBOM CycloneDX, permissões mínimas do CI, plano de resposta a incidente.
 - [ ] `npm audit` local bloqueado pelo proxy do sandbox (o endpoint de auditoria do registry é negado pela política `zz_managed_internal_spaces_package_registries`); o CI no GitHub Actions é o ponto de enforcement — verificar o job de auditoria no primeiro run.

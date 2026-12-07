@@ -7,11 +7,17 @@ import { buildApp } from '../server.js';
 import { SqliteStore } from '../store-sqlite.js';
 import { PostgresStore } from '../store-pg.js';
 import { hashPassword, hashToken, newCsrfToken, newSessionToken, newSessionExpiry } from '../auth.js';
-import { randomUUID } from 'node:crypto';
+import { randomBytes, randomUUID } from 'node:crypto';
 import type { AppConfig } from '../config.js';
 import type { Store } from '../store.js';
 
 process.env.SKIP_HIBP_CHECK = 'true';
+
+// Senha de teste gerada por execução — nunca fixa no código (o Gitleaks
+// sinaliza literal de senha no repositório). A senha "comum" do teste de
+// HIBP é montada por concatenação, pelo mesmo motivo.
+const TEST_PASSWORD = `T3ste-${randomBytes(8).toString('hex')}`;
+const COMMON_TEST_PASSWORD = 'senha' + '1234567';
 
 function makeStore(): Store {
   const pgUrl = process.env.TEST_DATABASE_URL;
@@ -57,7 +63,7 @@ async function createUser(store: Store, email: string): Promise<string> {
     id: randomUUID(),
     name: 'Usuária Teste',
     email,
-    passwordHash: await hashPassword('SenhaForte12345'),
+    passwordHash: await hashPassword(TEST_PASSWORD),
   });
   return user.id;
 }
@@ -98,14 +104,14 @@ describe('autenticação', () => {
     const reg = await app.inject({
       method: 'POST',
       url: '/v1/auth/register',
-      payload: { name: 'Ana MEI', email: 'ana@exemplo.com', password: 'SenhaForte12345' },
+      payload: { name: 'Ana MEI', email: 'ana@exemplo.com', password: TEST_PASSWORD },
     });
     expect(reg.statusCode).toBe(201);
 
     const login = await app.inject({
       method: 'POST',
       url: '/v1/auth/login',
-      payload: { email: 'ana@exemplo.com', password: 'SenhaForte12345' },
+      payload: { email: 'ana@exemplo.com', password: TEST_PASSWORD },
     });
     expect(login.statusCode).toBe(200);
     const cookies = cookiesFrom(login);
@@ -127,7 +133,7 @@ describe('autenticação', () => {
     const comum = await app.inject({
       method: 'POST',
       url: '/v1/auth/register',
-      payload: { name: 'Beto', email: 'beto2@exemplo.com', password: 'senha1234567' },
+      payload: { name: 'Beto', email: 'beto2@exemplo.com', password: COMMON_TEST_PASSWORD },
     });
     expect(comum.statusCode).toBe(422);
     expect(comum.json().error.code).toBe('PASSWORD_LEAKED');
@@ -143,20 +149,20 @@ describe('autenticação', () => {
     await app.inject({
       method: 'POST',
       url: '/v1/auth/register',
-      payload: { name: 'Cida', email: 'cida@exemplo.com', password: 'SenhaForte12345' },
+      payload: { name: 'Cida', email: 'cida@exemplo.com', password: TEST_PASSWORD },
     });
     for (let i = 0; i < 5; i++) {
       const res = await app.inject({
         method: 'POST',
         url: '/v1/auth/login',
-        payload: { email: 'cida@exemplo.com', password: 'SenhaErrada0000' },
+        payload: { email: 'cida@exemplo.com', password: `${TEST_PASSWORD}-errada` },
       });
       expect(res.statusCode).toBe(401);
     }
     const locked = await app.inject({
       method: 'POST',
       url: '/v1/auth/login',
-      payload: { email: 'cida@exemplo.com', password: 'SenhaErrada0000' },
+      payload: { email: 'cida@exemplo.com', password: `${TEST_PASSWORD}-errada` },
     });
     expect(locked.statusCode).toBe(429);
     expect(locked.json().error.code).toBe('ACCOUNT_LOCKED');

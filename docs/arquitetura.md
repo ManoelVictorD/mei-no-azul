@@ -25,8 +25,8 @@
 ┌─────▼──────┐  ┌───────▼───────┐
 │ Postgres 16│  │ SQLite        │
 │ (produção, │  │ (demonstração │
-│ Docker)    │  │ local, node:  │
-│            │  │ sqlite)       │
+│ Docker)    │  │ local, via    │
+│            │  │ better-sqlite3│
 └────────────┘  └───────────────┘
 ```
 

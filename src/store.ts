@@ -2,8 +2,8 @@
  * mei-no-azul — camada de persistência.
  *
  * Dois drivers, uma interface. Produção: Postgres (DATABASE_URL).
- * Demonstração local (sem Docker): SQLite via `node:sqlite` (embutido no
- * Node 20+), arquivo em ./data/mei-no-azul.sqlite.
+ * Demonstração local (sem Docker): SQLite via `better-sqlite3`
+ * (compatível com Node 20+), arquivo em ./data/mei-no-azul.sqlite.
  *
  * Regras de segurança aplicadas aqui:
  * - toda query é parametrizada (nunca concatenação de valor);

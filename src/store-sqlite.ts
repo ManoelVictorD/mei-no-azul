@@ -1,8 +1,4 @@
-import { createRequire } from 'node:module';
-// `node:sqlite` é carregado via require em runtime: o transform do Vitest
-// não resolve o especificador `node:sqlite` em import estático.
-const require = createRequire(import.meta.url);
-const { DatabaseSync } = require('node:sqlite') as typeof import('node:sqlite');
+import Database from 'better-sqlite3';
 import { readFileSync, mkdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -53,13 +49,13 @@ function toProfileRow(row: Record<string, unknown>): MeiProfileRow {
 
 export class SqliteStore implements Store {
   kind = 'sqlite' as const;
-  private db: InstanceType<typeof DatabaseSync>;
+  private db: Database.Database;
 
   constructor(path: string) {
     mkdirSync(dirname(path), { recursive: true });
-    this.db = new DatabaseSync(path);
-    this.db.exec('PRAGMA foreign_keys = ON;');
-    this.db.exec('PRAGMA journal_mode = WAL;');
+    this.db = new Database(path);
+    this.db.pragma('foreign_keys = ON');
+    this.db.pragma('journal_mode = WAL');
   }
 
   async init(): Promise<void> {
@@ -81,8 +77,7 @@ export class SqliteStore implements Store {
   }
 
   private run(sql: string, ...params: Array<string | number | null>): { changes: number } {
-    const result = this.db.prepare(sql).run(...params);
-    return { changes: Number(result.changes) };
+    return this.db.prepare(sql).run(...params);
   }
 
   async createUser(input: { id: string; name: string; email: string; passwordHash: string }): Promise<UserRow> {

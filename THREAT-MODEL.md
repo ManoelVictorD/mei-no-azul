@@ -48,11 +48,11 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 
 | Item | Status | Evidência |
 |---|---|---|
-| A1 Gitleaks bloqueante | ✅ | Job `gitleaks` no CI (fetch-depth 0); secret scanning + push protection a habilitar no repo (ver §6) |
+| A1 Gitleaks bloqueante | ✅ | Job `gitleaks` no CI (fetch-depth 0); secret scanning + push protection ativos no repo (ver §6) |
 | A2 Dependências sem HIGH/CRITICAL | ✅* | `npm audit --audit-level=high` no CI (raiz + web); *auditoria local bloqueada pelo proxy do sandbox — ver §6 |
 | A3 SAST bloqueante | ✅ | Job `semgrep` (ERROR bloqueia) + SARIF no code scanning |
-| A4 Dependabot alerts + security updates | ✅ | `dependabot.yml` presente; habilitar no repo (ver §6) |
-| A5 Secret scanning + push protection | ✅ | A habilitar no repo via API (ver §6) |
+| A4 Dependabot alerts + security updates | ✅ | `dependabot.yml` presente; ativos no repo (ver §6) — 1 alerta aberto (medium, `uuid` via node-cron) |
+| A5 Secret scanning + push protection | ✅ | Ativos no repo via API (ver §6); 0 alertas de secret scanning |
 | A6 HTTPS em tudo | ✅ | Nenhuma URL `http://` fora localhost; HSTS via Helmet |
 | A7 Security headers | ✅ | Verificado ao vivo: CSP, `nosniff`, `frame-ancestors 'none'`, COOP, Referrer-Policy |
 | A8 Erro sem vazar informação | ✅ | Handler global genérico; testes verificam ausência de stack trace |

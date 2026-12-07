@@ -1,0 +1,33 @@
+services:
+  app:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      DATABASE_URL: postgres://mei:mei_dev_senha@db:5432/mei_no_azul
+      # Gere um segredo real antes de subir em produção:
+      #   openssl rand -hex 32
+      SESSION_SECRET: ${SESSION_SECRET:-troque-este-segredo-antes-de-usar-em-producao}
+      SEED_DEMO: "false"
+    depends_on:
+      db:
+        condition: service_healthy
+    restart: unless-stopped
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: mei
+      POSTGRES_PASSWORD: mei_dev_senha
+      POSTGRES_DB: mei_no_azul
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U mei -d mei_no_azul"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

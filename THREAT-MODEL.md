@@ -64,16 +64,16 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 | A14 Dependências atualizadas, nada EOL | ✅ | Node 20+, Fastify 5, React 19, Tailwind 4 — todos suportados |
 | A15 Branch protection no main | ⏳ | Ativar após o primeiro push (status checks do CI, sem exigir PR) |
 | A16 Dependency review em PRs | ✅ | Job `dependency-review` no CI (falha em HIGH) |
-| A17 Actions fixadas por SHA | ✅ | Todas as Actions do CI por SHA completo |
+| A17 Actions fixadas por SHA | ✅ | Todas as Actions do CI por SHA completo; imagens Docker pinadas por digest (`node:20-trixie-slim@sha256:abfb…`, `postgres:16-alpine@sha256:f2f9…`) |
 | A18 OSSF Scorecard | ✅ | Workflow `scorecard.yml` (semanal + push) |
 | A19 SAST com SARIF | ✅ | Upload de SARIF do Semgrep no job `semgrep` |
 | A20 Timeout e limite de payload | ✅ | `bodyLimit` 1 MB; `connectionTimeout` 30 s; teste de payload gigante |
-| A21 Teste adversário | ✅ | `docs/teste-adversario.md` — 12 vetores, todos bloqueados |
+| A21 Teste adversário | ✅ | `docs/teste-adversario.md` — 18 vetores, 0 burlados |
 | A22 Resiliência e previsibilidade | ✅ | Transações atômicas por operação; DAS idempotente por `(user_id, competencia)`; erro estruturado |
-| A23 Permissões mínimas do CI | ✅ | `permissions: contents: read` + `security-events: write` só onde precisa |
+| A23 Permissões mínimas do CI | ✅ | Top-level só `contents: read`; `security-events: write` escopado no job `semgrep` |
 | A24 Segurança de container | ✅ | Imagem slim; usuário `node` (não-root); sem segredo na imagem; Trivy no CI |
-| A25 SBOM + proveniência | ⚠️ | Exceção E2 (P2 — próxima release) |
-| A26 Plano de resposta a incidente | ✅ | Em `SECURITY.md` (quem, conter, prazo, comunicar, registrar) |
+| A25 SBOM + proveniência | ✅ | SBOM CycloneDX da imagem gerado no CI (job `docker`) e publicado como artefato (retenção 30 dias) |
+| A26 Plano de resposta a incidente | ✅ | Em `SECURITY.md` (resumo) + `docs/resposta-incidente.md` (plano completo: quem, conter, prazo, comunicar, registrar) |
 | A27 Segurança de domínio | N/A | Sem domínio próprio neste projeto |
 | A28 Monitoramento e alerta | ⚠️ | Exceção E3 (P2 — health endpoint + logs; sem uptime externo ainda) |
 | A29 PWA / service worker | N/A | Não é PWA; sem service worker |
@@ -111,12 +111,9 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 - **Gatilho de revisita:** ao migrar o banco para provedor gerenciado com CA pública (usar `sslmode=verify-full`).
 - **Prazo máximo:** 2027-03-31.
 
-### E2 — Sem SBOM na release (A25, P2)
+### E2 — Sem SBOM na release (A25, P2) — RESOLVIDA em 07/12/2026
 - **Item:** A25 — SBOM por release.
-- **Motivo:** v1 sem pipeline de release formal (o deploy é o `docker compose`).
-- **Risco aceito:** baixo — lockfiles commitados listam as dependências; o SBOM é rastreabilidade adicional.
-- **Gatilho de revisita:** primeira release versionada.
-- **Prazo máximo:** 2027-01-31.
+- **Resolução:** o job `docker` do CI gera o SBOM CycloneDX da imagem com o Trivy e o publica como artefato (`sbom-cyclonedx`, retenção 30 dias) a cada push no main. Exceção encerrada; item A25 marcado ✅ no §4.
 
 ### E3 — Sem monitoramento externo de uptime (A28, P2)
 - **Item:** A28 — uptime + taxa de erro monitorados com alerta.
@@ -145,6 +142,13 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 - **Risco aceito:** perda de dados se o volume for perdido sem backup do operador.
 - **Gatilho de revisita:** primeiro deploy em produção.
 - **Prazo máximo:** 2027-01-31.
+
+### E7 — CVEs HIGH do SO sem correção no Debian 13, ignoradas no Trivy (A24, P2)
+- **Item:** A24 — Trivy na imagem sem HIGH/CRITICAL.
+- **Motivo:** após a base `node:20-trixie-slim` + `apt upgrade` + remoção do npm embutido, restaram 46 achados HIGH (0 CRITICAL) em pacotes do Debian 13 sem correção disponível em 07/12/2026 — util-linux 2.41.5 (CVE-2026-76642, CVE-2026-78408, CVE-2026-78409, CVE-2026-78410), libsystemd0/libudev1 (CVE-2026-16742, `fix_deferred`), ncurses (CVE-2025-69720), perl-base (CVE-2026-9538, `fix_deferred`), libacl1 (CVE-2026-54369), libsqlite3-0 (CVE-2026-119373, CVE-2026-119374, CVE-2026-119379). Lista completa em `.trivyignore` (com expiração 2027-03-31 por CVE). São utilitários/bibliotecas do sistema que o app (Node, usuário não-root `node`) não invoca — exposição prática nula. Nenhuma CVE com fix disponível, nenhuma de dependência npm, está na lista.
+- **Risco aceito:** as CVEs permanecem na imagem até o Debian publicar a correção; um atacante precisaria de acesso local ao container e ao binário afetado (que o app não executa).
+- **Gatilho de revisita:** publicação da correção pelo Debian (remover a CVE do `.trivyignore`) ou troca da imagem base.
+- **Prazo máximo:** 2027-03-31.
 
 ## 6. Pendências de ativação no GitHub (pós-push)
 

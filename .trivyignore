@@ -1,0 +1,22 @@
+# mei-no-azul — CVEs ignoradas pelo Trivy (imagem Docker).
+# Cada entrada abaixo é uma CVE HIGH sem correção disponível no Debian 13
+# (trixie) em 07/12/2026 — status "affected"/"fix_deferred" no relatório do
+# Trivy, coluna de versão corrigida vazia. O `apt upgrade` do Dockerfile já
+# aplica todas as correções disponíveis; o que resta aqui não tem fix no
+# distro. Exceção registrada como E7 no THREAT-MODEL.md (revisita até
+# 2027-03-31; remover cada CVE daqui quando o Debian publicar a correção).
+# Os pacotes afetados (util-linux, libsystemd0, libudev1, ncurses, perl-base,
+# libacl1, libsqlite3-0) são utilitários/bibliotecas do sistema que o app
+# (Node, usuário não-root `node`) não invoca — exposição prática nula.
+# NUNCA adicionar aqui uma CVE com fix disponível, nem de dependência npm.
+CVE-2026-76642 exp:2027-03-31
+CVE-2026-78408 exp:2027-03-31
+CVE-2026-78409 exp:2027-03-31
+CVE-2026-78410 exp:2027-03-31
+CVE-2026-16742 exp:2027-03-31
+CVE-2025-69720 exp:2027-03-31
+CVE-2026-9538 exp:2027-03-31
+CVE-2026-54369 exp:2027-03-31
+CVE-2026-119373 exp:2027-03-31
+CVE-2026-119374 exp:2027-03-31
+CVE-2026-119379 exp:2027-03-31

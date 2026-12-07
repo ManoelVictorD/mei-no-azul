@@ -8,7 +8,6 @@ on:
 
 permissions:
   contents: read
-  security-events: write
 
 jobs:
   lint-test:
@@ -46,7 +45,7 @@ jobs:
     runs-on: ubuntu-24.04
     services:
       postgres:
-        image: postgres:16-alpine
+        image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
         env:
           POSTGRES_USER: mei
           POSTGRES_PASSWORD: mei_test_senha
@@ -98,6 +97,19 @@ jobs:
           format: table
           exit-code: '1'
           severity: 'CRITICAL,HIGH'
+      - name: SBOM CycloneDX da imagem (A25)
+        uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25 # v0.36.0
+        with:
+          image-ref: mei-no-azul:ci
+          format: cyclonedx
+          output: sbom.cyclonedx.json
+          exit-code: '0'
+      - name: Publicar SBOM como artefato
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sbom-cyclonedx
+          path: sbom.cyclonedx.json
+          retention-days: 30
 
   semgrep:
     name: Semgrep (SAST)

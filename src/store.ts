@@ -3,7 +3,7 @@
  *
  * Dois drivers, uma interface. Produção: Postgres (DATABASE_URL).
  * Demonstração local (sem Docker): SQLite via `better-sqlite3`
- * (compatível com Node 20+), arquivo em ./data/mei-no-azul.sqlite.
+ * (compatível com Node 24.22.3+), arquivo em ./data/mei-no-azul.sqlite.
  *
  * Regras de segurança aplicadas aqui:
  * - toda query é parametrizada (nunca concatenação de valor);

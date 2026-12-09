@@ -61,10 +61,10 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 | A11 Logs sem dados sensíveis | ✅ | Logger com redact de cookie/authorization; sem corpo de requisição em log |
 | A12 CI verde no main | ✅ | Run 47812360088 (head `b7e6058`, 07/12/2026): todos os jobs success — lint+typecheck+testes+build, testes Postgres, gitleaks, Semgrep, build+Trivy; Scorecard success |
 | A13 README + SECURITY.md | ✅ | Ambos na raiz; README com roadmap |
-| A14 Dependências atualizadas, nada EOL | ✅ | Node 20+, Fastify 5, React 19, Tailwind 4 — todos suportados |
+| A14 Dependências atualizadas, nada EOL | ✅ | Node 24.22.3+, Fastify 5, React 19, Tailwind 4 — todos suportados |
 | A15 Branch protection no main | ✅ | Ativa via API em 07/12/2026: 5 status checks obrigatórios do CI (strict), sem exigir PR |
 | A16 Dependency review em PRs | ✅ | Job `dependency-review` no CI (falha em HIGH) |
-| A17 Actions fixadas por SHA | ✅ | Todas as Actions do CI por SHA completo; imagens Docker pinadas por digest (`node:20-trixie-slim@sha256:abfb…`, `postgres:16-alpine@sha256:f2f9…`) |
+| A17 Actions fixadas por SHA | ✅ | Todas as Actions do CI por SHA completo; imagens Docker pinadas por digest (`node:24.22.3-trixie-slim@sha256:4d00…`, `postgres:16-alpine@sha256:f2f9…`) |
 | A18 OSSF Scorecard | ✅ | Workflow `scorecard.yml` (semanal + push) |
 | A19 SAST com SARIF | ✅ | Upload de SARIF do Semgrep no job `semgrep` |
 | A20 Timeout e limite de payload | ✅ | `bodyLimit` 1 MB; `connectionTimeout` 30 s; teste de payload gigante |
@@ -145,7 +145,7 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 
 ### E7 — CVEs HIGH do SO sem correção no Debian 13, ignoradas no Trivy (A24, P2)
 - **Item:** A24 — Trivy na imagem sem HIGH/CRITICAL.
-- **Motivo:** após a base `node:20-trixie-slim` + `apt upgrade` + remoção do npm embutido, restaram 46 achados HIGH (0 CRITICAL) em pacotes do Debian 13 sem correção disponível em 07/12/2026 — util-linux 2.41.5 (CVE-2026-76642, CVE-2026-78408, CVE-2026-78409, CVE-2026-78410), libsystemd0/libudev1 (CVE-2026-16742, `fix_deferred`), ncurses (CVE-2025-69720), perl-base (CVE-2026-9538, `fix_deferred`), libacl1 (CVE-2026-54369), libsqlite3-0 (CVE-2026-119373, CVE-2026-119374, CVE-2026-119379). Lista completa em `.trivyignore` (com expiração 2027-03-31 por CVE). São utilitários/bibliotecas do sistema que o app (Node, usuário não-root `node`) não invoca — exposição prática nula. Nenhuma CVE com fix disponível, nenhuma de dependência npm, está na lista.
+- **Motivo:** após a base `node:24.22.3-trixie-slim` + `apt upgrade` + remoção do npm embutido, restaram 46 achados HIGH (0 CRITICAL) em pacotes do Debian 13 sem correção disponível em 07/12/2026 — util-linux 2.41.5 (CVE-2026-76642, CVE-2026-78408, CVE-2026-78409, CVE-2026-78410), libsystemd0/libudev1 (CVE-2026-16742, `fix_deferred`), ncurses (CVE-2025-69720), perl-base (CVE-2026-9538, `fix_deferred`), libacl1 (CVE-2026-54369), libsqlite3-0 (CVE-2026-119373, CVE-2026-119374, CVE-2026-119379). Lista completa em `.trivyignore` (com expiração 2027-03-31 por CVE). São utilitários/bibliotecas do sistema que o app (Node, usuário não-root `node`) não invoca — exposição prática nula. Nenhuma CVE com fix disponível, nenhuma de dependência npm, está na lista.
 - **Risco aceito:** as CVEs permanecem na imagem até o Debian publicar a correção; um atacante precisaria de acesso local ao container e ao binário afetado (que o app não executa).
 - **Endurecimento do gate (07/12/2026):** o passo Trivy do CI passou a usar `ignore-unfixed: true` (mesmo padrão do shadow-ai-radar) — o gate falha só no que TEM correção disponível. O `.trivyignore` continua como registro explícito destas 11 CVEs (com expiração), para que nenhuma delas suma do radar sem revisão.
 - **Gatilho de revisita:** publicação da correção pelo Debian (remover a CVE do `.trivyignore`) ou troca da imagem base.

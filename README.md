@@ -74,8 +74,8 @@ npm run lint && npm run typecheck
 
 ## Stack
 
-- **Back-end:** Node 20+ · Fastify 5 · TypeScript · Zod · argon2 · node-cron
-- **Banco:** Postgres 16 (produção, Docker Compose) · SQLite via `better-sqlite3` (demonstração local, compatível com Node 20+) — mesma interface, dois drivers
+- **Back-end:** Node 24.22.3+ · Fastify 5 · TypeScript · Zod · argon2 · node-cron
+- **Banco:** Postgres 16 (produção, Docker Compose) · SQLite via `better-sqlite3` (demonstração local, compatível com Node 24.22.3+) — mesma interface, dois drivers
 - **Front-end:** React 19 · Vite 6 · Tailwind CSS 4 · gráficos SVG desenhados à mão (sem lib de gráficos)
 - **Identidade visual:** azul-vivo `#1D4ED8` + verde `#10B981` + azul-claro `#EFF6FF` — "no azul" (saudável), confiança. Tipografia Plus Jakarta Sans + Inter.
 

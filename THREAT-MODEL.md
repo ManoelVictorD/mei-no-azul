@@ -61,10 +61,10 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 | A11 Logs sem dados sensíveis | ✅ | Logger com redact de cookie/authorization; sem corpo de requisição em log |
 | A12 CI verde no main | ✅ | Run 47812360088 (head `b7e6058`, 07/12/2026): todos os jobs success — lint+typecheck+testes+build, testes Postgres, gitleaks, Semgrep, build+Trivy; Scorecard success |
 | A13 README + SECURITY.md | ✅ | Ambos na raiz; README com roadmap |
-| A14 Dependências atualizadas, nada EOL | ✅ | Node 24.22.3+, Fastify 5, React 19, Tailwind 4 — todos suportados |
+| A14 Dependências atualizadas, nada EOL | ✅ | Node 24.24.0+, Fastify 5, React 19, Tailwind 4 — todos suportados |
 | A15 Branch protection no main | ✅ | Ativa via API em 07/12/2026: 5 status checks obrigatórios do CI (strict), sem exigir PR |
 | A16 Dependency review em PRs | ✅ | Job `dependency-review` no CI (falha em HIGH) |
-| A17 Actions fixadas por SHA | ✅ | Todas as Actions do CI por SHA completo; imagens Docker pinadas por digest (`node:24.22.3-trixie-slim@sha256:4d00…`, `postgres:16-alpine@sha256:f2f9…`) |
+| A17 Actions fixadas por SHA | ✅ | Todas as Actions do CI por SHA completo; imagens Docker pinadas por digest (`node:24.24.0-trixie-slim@sha256:dba4…`, `postgres:16-alpine@sha256:f2f9…`) |
 | A18 OSSF Scorecard | ✅ | Workflow `scorecard.yml` (semanal + push) |
 | A19 SAST com SARIF | ✅ | Upload de SARIF do Semgrep no job `semgrep` |
 | A20 Timeout e limite de payload | ✅ | `bodyLimit` 1 MB; `connectionTimeout` 30 s; teste de payload gigante |

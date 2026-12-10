@@ -1,7 +1,7 @@
 # mei-no-azul — imagem de produção.
-# Base Node 24.22.3 (A32, 09/12/2026): o Node 20 atingiu EOL em 30/04/2026 e
+# Base Node 24.24.0 (A32, 10/12/2026): o Node 20 atingiu EOL em 30/04/2026 e
 # não recebe o patch de segurança de dez/2026 — a base anterior (node:20)
-# foi trocada por node:24.22.3-trixie-slim, mesma versão do engines do
+# foi trocada por node:24.24.0-trixie-slim, mesma versão do engines do
 # package.json e do setup-node do CI.
 # Multi-stage: build (com devDeps + ferramentas de build p/ o módulo nativo
 # better-sqlite3) -> runtime (só prod, usuário não-root, sem build tools).
@@ -12,7 +12,7 @@
 # o runtime só precisa do node. Pacotes do SO são atualizados no build.
 # Nenhum segredo na imagem: credenciais só por variável de ambiente.
 
-FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4 AS build
+FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS build
 WORKDIR /app
 # Ferramentas de build: só no estágio de build, para compilar o
 # better-sqlite3 caso não haja prebuild para a plataforma.
@@ -29,7 +29,7 @@ COPY web ./web
 RUN npm --prefix web run build
 RUN npm prune --omit=dev
 
-FROM node:24.22.3-trixie-slim@sha256:4d00acb4bcc42c454c4eb801526f7ad7f772ea3bd4fd168c5cc2e384abcbb9d4 AS runtime
+FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 # Atualiza os pacotes do SO (corrige as CVEs com fix disponível) e remove

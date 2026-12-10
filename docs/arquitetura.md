@@ -11,7 +11,7 @@
                │ HTTPS (produção) · mesma origem
                │ cookie HttpOnly + CSRF double-submit
 ┌──────────────▼──────────────┐
-│  Fastify 5 (Node 24.22.3+)       │
+│  Fastify 5 (Node 24.24.0+)       │
 │  · Helmet (CSP/HSTS)        │
 │  · rate-limit (300/min)     │
 │  · Zod em toda entrada      │

@@ -14,7 +14,7 @@ encontrado. O resumo de 5 pontos também está em `SECURITY.md`.
 
 | Situação | Contenção imediata |
 |---|---|
-| Segredo vazado (SESSION_SECRET, senha do banco, token) | Girar o segredo no ambiente; invalidar todas as sessões (`sessions.revoked = true` para todos os usuários); reiniciar o app |
+| Segredo vazado (senha do banco, token) | Girar o segredo no ambiente; invalidar todas as sessões (`sessions.revoked = true` para todos os usuários); reiniciar o app |
 | Conta comprometida | Revogar as sessões do usuário; forçar troca de senha; verificar o `audit_log` do usuário |
 | Vulnerabilidade no código | Corrigir, rodar a suíte completa + teste adversário (`docs/teste-adversario.md`), publicar a correção |
 | Banco comprometido | Isolar o banco (remover o acesso de rede); restaurar do backup; trocar as credenciais |

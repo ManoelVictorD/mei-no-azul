@@ -57,7 +57,6 @@ Sem seed, crie sua conta na tela de login. A demonstração usa SQLite (`./data/
 
 ```bash
 cp .env.example .env
-# Edite o .env: SESSION_SECRET (openssl rand -hex 32) é obrigatória
 docker compose up --build
 # http://localhost:3000
 ```
@@ -90,15 +89,15 @@ npm run lint && npm run typecheck
 - Headers de segurança via Helmet (CSP restritiva sem `unsafe-inline`, HSTS em produção, `nosniff`, `frame-ancestors 'none'`).
 - CI bloqueante: **Gitleaks** (histórico completo), **npm audit** (HIGH/CRITICAL), **Semgrep** (SAST, ERROR bloqueia, SARIF no code scanning), **Trivy** na imagem Docker, **dependency review** em PRs. Actions fixadas por **SHA**.
 - Sem segredo no código: credenciais só por variável de ambiente (ver `.env.example`).
-- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 
 Detalhes: `SECURITY.md` (como reportar vulnerabilidade) e `THREAT-MODEL.md` (modelo de ameaças, checklist da baseline e teste adversário). O teste adversário executado antes desta v1 está em `docs/teste-adversario.md`.
+- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 
 ## Estrutura
 
 ```
 src/
-  config.ts            # ambiente (SESSION_SECRET obrigatória em produção)
+  config.ts            # ambiente (sem segredo de sessão: tokens opacos no banco)
   server.ts            # Fastify: rotas, auth, CSRF, rate limit, CSP
   auth.ts              # argon2, sessões, bloqueio por conta, HIBP
   schemas.ts           # validação Zod de toda entrada
@@ -129,4 +128,3 @@ Coletamos só o necessário para o painel funcionar: nome, e-mail, dados do MEI 
 ## Licença
 
 MIT — ver `LICENSE`.
-

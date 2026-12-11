@@ -22,7 +22,7 @@ versão curta deste plano está em `docs/resposta-incidente.md`.
 
 | Severidade | Exemplos |
 |---|---|
-| Crítica — dado exposto, acesso não autorizado, execução remota de código, segredo vazado | Credencial ou `SESSION_SECRET` vazada; leitura de dado de outro MEI (IDOR); bypass de autenticação; RCE no container |
+| Crítica — dado exposto, acesso não autorizado, execução remota de código, segredo vazado | Credencial vazada; leitura de dado de outro MEI (IDOR); bypass de autenticação; RCE no container |
 | Alta — falha que compromete conta ou integridade sem exposição em massa | CSRF burlado; enumeração de usuários; falha no bloqueio de força bruta; dependência com CVE HIGH/CRITICAL explorável |
 | Média/baixa — impacto limitado ou teórico | CVE sem correção no pacote do SO (ver exceção E7 no `THREAT-MODEL.md`); erro que vaza detalhe interno sem dado pessoal; alerta de dependência de desenvolvimento |
 
@@ -30,7 +30,7 @@ versão curta deste plano está em `docs/resposta-incidente.md`.
 
 | Situação | Contenção imediata |
 |---|---|
-| Segredo vazado (`SESSION_SECRET`, senha do banco, token) | Girar o segredo no ambiente; invalidar **todas** as sessões (`sessions.revoked = true` para todos os usuários); reiniciar o app; verificar o `audit_log` por uso indevido |
+| Segredo vazado (senha do banco, token) | Girar o segredo no ambiente; invalidar **todas** as sessões (`sessions.revoked = true` para todos os usuários); reiniciar o app; verificar o `audit_log` por uso indevido |
 | Conta comprometida | Revogar as sessões do usuário; forçar troca de senha; verificar o `audit_log` do usuário; avisar o usuário pelo e-mail cadastrado |
 | Vulnerabilidade no código (API ou front-end) | Corrigir, rodar a suíte completa + teste adversário (`docs/teste-adversario.md`), publicar a correção; se não houver correção imediata, desabilitar a rota ou funcionalidade afetada |
 | Banco comprometido (Postgres ou SQLite) | Isolar o banco (remover o acesso de rede); restaurar do backup; trocar as credenciais; verificar o `audit_log` e os lançamentos alterados |

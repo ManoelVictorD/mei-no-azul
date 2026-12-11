@@ -9,7 +9,7 @@
 | Credenciais da conta do MEI (e-mail + senha) | Tomada de conta expõe toda a vida financeira do MEI |
 | Lançamentos, DAS, dívidas, faturamento | Dados financeiros e fiscais sensíveis do MEI (LGPD) |
 | Sessões (cookies) | Roubo de sessão = acesso total sem senha |
-| `SESSION_SECRET` e `DATABASE_URL` | Comprometem todas as sessões / todo o banco |
+| `DATABASE_URL` | Compromete todo o banco |
 | Trilha de auditoria | Sem ela, não há como investigar um incidente |
 
 ## 2. Atores e vetores
@@ -27,16 +27,12 @@
 | Desenvolvedor / CI | Segredo commitado | Gitleaks bloqueante (histórico completo) + secret scanning + push protection |
 | Operador | Dado inconsistente derruba o app | Validação Zod + null checks; erro tratado com mensagem genérica (nunca stack trace) |
 
-### Sondagem silenciosa do repositório — canary token (A49)
-
-- **A49 (canary tokens):** PLANTADA 11/12 — URL: https://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Se a URL for acessada, um alerta vai para o e-mail de monitoramento.
-
 ## 3. Controles por camada (mapa OWASP Top 10:2025 + API Top 10:2023)
 
 | OWASP 2025 | Controle neste projeto |
 |---|---|
 | A01 Broken Access Control | `user_id` em toda query; sessão verificada no servidor a cada requisição; CSRF |
-| A02 Security Misconfiguration | Helmet (CSP/HSTS/nosniff/frame-ancestors); `SESSION_SECRET` obrigatória em produção; sem defaults inseguros |
+| A02 Security Misconfiguration | Helmet (CSP/HSTS/nosniff/frame-ancestors); sem segredo de sessão (tokens opacos no banco); sem defaults inseguros |
 | A03 Software Supply Chain Failures | `npm audit` + Trivy + Dependabot + Actions fixadas por SHA + lockfiles commitados |
 | A04 Cryptographic Failures | argon2id; token de sessão aleatório (SHA-256 no banco); TLS; sem dado sensível em texto claro |
 | A05 Injection | Queries parametrizadas; Zod; sem concatenação de SQL; CSV com parser próprio e limites |
@@ -83,11 +79,12 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 | A29 PWA / service worker | N/A | Não é PWA; sem service worker |
 | A30 Mapa OWASP | ✅ | Tabela na §3 acima |
 | A31 Security Advisor + teste A/B | ⚠️ | Adaptado: sem Supabase; o equivalente é o teste de IDOR A/B no CI (usuário A vs B) — ✅ nos testes |
+| A49 Canary token | ✅ | Tripwire plantada 11/12 — URL: http://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp; alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). |
 | B1 Autenticação forte | ✅* | argon2id; senha mín. 12 + HIBP; e-mail de confirmação: *ver exceção E4 (sem SMTP próprio na v1) |
 | B2 Autorização (RLS) | ✅* | Sem RLS (SQLite/Postgres próprio, não BaaS): autorização por `user_id` no SQL + testes A/B |
 | B3 Criptografia em trânsito | ✅ | TLS em produção; `DATABASE_URL` com SSL (ver E1) |
 | B4 Criptografia em repouso | ⚠️ | Exceção E5 (campo sensível: CNPJ em texto claro — ver justificativa) |
-| B5 Segredos só em env | ✅ | `SESSION_SECRET`, `DATABASE_URL`, `DEMO_PASSWORD` só por env; nada no código/bundle |
+| B5 Segredos só em env | ✅ | `DATABASE_URL`, `DEMO_PASSWORD` só por env; nada no código/bundle (não há segredo de sessão — tokens opacos no banco) |
 | B6 Audit logging | ✅ | `audit_log` só de acréscimo (trigger) + leitura dos próprios registros |
 | B7 LGPD | ✅ | Minimização; exportação/exclusão sob pedido (canal em `SECURITY.md`); sem terceiros |
 | B8 Rate limiting | ✅ | Login 10/15 min por IP + bloqueio por conta; API 300/min; 429 com mensagem |
@@ -162,4 +159,3 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 - [x] Branch protection no main exigindo os status checks do CI, sem exigir PR (A15) — ativada via API em 07/12/2026 (PUT branches/main/protection, HTTP 200): 5 checks obrigatórios, strict, sem exigir PR.
 - [x] Verificar o primeiro run do CI verde no main (A12) — verde em 07/12/2026: run 47812360088 (head `b7e6058`), todos os jobs success; Scorecard success. Correções aplicadas até zerar: Gitleaks (senhas de teste), `node:sqlite` → `better-sqlite3` 12.4.1 (Node 20), vitest 2.1.9 → 4.1.12 (tinypool CRITICAL), `api.pg.test.ts` ausente, SSL forçado no Postgres (agora só com `sslmode`), imagem Docker (base trixie + `apt upgrade` + remoção do npm embutido + digest pin), `.trivyignore` das 11 CVEs HIGH sem fix no Debian 13 (E7), SBOM CycloneDX, permissões mínimas do CI, plano de resposta a incidente.
 - [ ] `npm audit` local bloqueado pelo proxy do sandbox (o endpoint de auditoria do registry é negado pela política `zz_managed_internal_spaces_package_registries`); o CI no GitHub Actions é o ponto de enforcement — verificar o job de auditoria no primeiro run.
-

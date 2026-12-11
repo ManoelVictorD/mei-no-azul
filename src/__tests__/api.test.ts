@@ -33,7 +33,6 @@ function testConfig(): AppConfig {
     nodeEnv: 'test',
     databaseUrl: null,
     sqlitePath: ':memory:',
-    sessionSecret: 'test-secret',
     seedDemo: false,
     demoEmail: 'demo@mei-no-azul.local',
     demoPassword: '',

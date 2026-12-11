@@ -27,6 +27,10 @@
 | Desenvolvedor / CI | Segredo commitado | Gitleaks bloqueante (histórico completo) + secret scanning + push protection |
 | Operador | Dado inconsistente derruba o app | Validação Zod + null checks; erro tratado com mensagem genérica (nunca stack trace) |
 
+### Sondagem silenciosa do repositório — canary token (A49)
+
+- **A49 (canary tokens):** PLANTADA 11/12 — URL: https://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp, alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). Se a URL for acessada, um alerta vai para o e-mail de monitoramento.
+
 ## 3. Controles por camada (mapa OWASP Top 10:2025 + API Top 10:2023)
 
 | OWASP 2025 | Controle neste projeto |
@@ -158,3 +162,4 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 - [x] Branch protection no main exigindo os status checks do CI, sem exigir PR (A15) — ativada via API em 07/12/2026 (PUT branches/main/protection, HTTP 200): 5 checks obrigatórios, strict, sem exigir PR.
 - [x] Verificar o primeiro run do CI verde no main (A12) — verde em 07/12/2026: run 47812360088 (head `b7e6058`), todos os jobs success; Scorecard success. Correções aplicadas até zerar: Gitleaks (senhas de teste), `node:sqlite` → `better-sqlite3` 12.4.1 (Node 20), vitest 2.1.9 → 4.1.12 (tinypool CRITICAL), `api.pg.test.ts` ausente, SSL forçado no Postgres (agora só com `sslmode`), imagem Docker (base trixie + `apt upgrade` + remoção do npm embutido + digest pin), `.trivyignore` das 11 CVEs HIGH sem fix no Debian 13 (E7), SBOM CycloneDX, permissões mínimas do CI, plano de resposta a incidente.
 - [ ] `npm audit` local bloqueado pelo proxy do sandbox (o endpoint de auditoria do registry é negado pela política `zz_managed_internal_spaces_package_registries`); o CI no GitHub Actions é o ponto de enforcement — verificar o job de auditoria no primeiro run.
+

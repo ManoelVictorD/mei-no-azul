@@ -299,6 +299,22 @@ export class PostgresStore implements Store {
     return toTransactionRow(row);
   }
 
+  async createTransactionsBatch(inputs: Array<{
+    id: string; userId: string; kind: 'receita' | 'despesa'; description: string;
+    category: string; amountCents: number; occurredOn: string;
+  }>): Promise<number> {
+    // ON CONFLICT DO NOTHING (auditoria 12/12): reenviar o mesmo CSV
+    // não duplica; ids determinísticos vêm do servidor.
+    let inserted = 0;
+    for (const input of inputs) {
+      inserted += await this.exec(
+        'INSERT INTO transactions (id, user_id, kind, description, category, amount_cents, occurred_on, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (id) DO NOTHING',
+        [input.id, input.userId, input.kind, input.description, input.category, input.amountCents, input.occurredOn, nowIso()],
+      );
+    }
+    return inserted;
+  }
+
   async listTransactions(userId: string, filter: { year?: number; month?: number; kind?: string; limit?: number; offset?: number }): Promise<TransactionRow[]> {
     const where: string[] = ['user_id = ?'];
     const params: Array<string | number> = [userId];

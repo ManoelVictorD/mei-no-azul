@@ -122,7 +122,17 @@ export async function checkLoginGate(store: Store, email: string): Promise<Login
 }
 
 export async function recordFailedLogin(store: Store, email: string): Promise<void> {
-  const attempt = await store.getLoginAttempt(email);
+  let attempt = await store.getLoginAttempt(email);
+  // Decaimento (auditoria 12/12): bloqueio expirado há mais que a janela
+  // não re-trava na primeira falha seguinte — contador zera.
+  if (
+    attempt &&
+    (!attempt.locked_until || new Date(attempt.locked_until).getTime() <= Date.now()) &&
+    Date.now() - new Date(attempt.updated_at).getTime() > LOCKOUT_MS
+  ) {
+    await store.clearLoginAttempts(email);
+    attempt = null;
+  }
   const attempts = (attempt?.attempts ?? 0) + 1;
   let lockedUntil: string | null = null;
   if (attempts >= MAX_FAILED_LOGINS) {

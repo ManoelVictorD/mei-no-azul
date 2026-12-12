@@ -25,7 +25,7 @@ import fastifyHelmet from '@fastify/helmet';
 import fastifyCookie from '@fastify/cookie';
 import fastifyRateLimit from '@fastify/rate-limit';
 import fastifyStatic from '@fastify/static';
-import { randomUUID } from 'node:crypto';
+import { createHash, randomUUID } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -269,7 +269,7 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
   }));
 
   // ---------- Auth ----------
-  app.post('/v1/auth/register', async (request, reply) => {
+  app.post('/v1/auth/register', { config: { rateLimit: { max: 30, timeWindow: '15 minutes' } } }, async (request, reply) => {
     const parsed = parseBody(registerSchema, request.body);
     if (!parsed.ok) {
       void reply.status(parsed.reply.status).send(parsed.reply.body);
@@ -316,7 +316,9 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
       const dummyHash = '$argon2id$v=19$m=19456,t=2,p=1$AAAAAAAAAAAAAAAAAAAAAA$AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA';
       const ok = await verifyPassword(user ? user.password_hash : dummyHash, password);
       if (!ok || !user) {
-        await recordFailedLogin(store, email);
+        // Só conta existente grava tentativa (auditoria 12/12): e-mail
+        // inventado não faz login_attempts crescer sem teto.
+        if (user) await recordFailedLogin(store, email);
         void reply.status(401).send(errorBody('INVALID_CREDENTIALS', 'E-mail ou senha inválidos.'));
         return;
       }
@@ -336,7 +338,7 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
     },
   );
 
-  app.post('/v1/auth/demo-login', async (request, reply) => {
+  app.post('/v1/auth/demo-login', { config: { rateLimit: { max: 10, timeWindow: '15 minutes' } } }, async (request, reply) => {
     if (!config.seedDemo || config.nodeEnv === 'production') {
       void reply.status(404).send(errorBody('NOT_FOUND', 'Recurso não encontrado.'));
       return;
@@ -369,7 +371,7 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
     void reply.send({ ok: true });
   });
 
-  app.post('/v1/auth/change-password', async (request, reply) => {
+  app.post('/v1/auth/change-password', { config: { rateLimit: { max: 10, timeWindow: '15 minutes' } } }, async (request, reply) => {
     if (!isAuthed(request)) {
       void reply.status(401).send(errorBody('UNAUTHORIZED', 'Sessão expirada ou inexistente. Entre novamente.'));
       return;
@@ -542,19 +544,21 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
       return;
     }
     const result = parseTransactionsCsv(parsed.data.csv);
-    let imported = 0;
-    for (const row of result.rows) {
-      await store.createTransaction({
-        id: randomUUID(),
-        userId: request.userId,
-        kind: row.kind,
-        description: row.description,
-        category: row.category,
-        amountCents: row.amountCents,
-        occurredOn: row.occurredOn,
-      });
-      imported++;
-    }
+    // Id determinístico por usuário+linha+posição (auditoria 12/12):
+    // reenviar o mesmo CSV é idempotente, sem duplicar lançamentos.
+    const inputs = result.rows.map((row, index) => ({
+      id: createHash('sha256')
+        .update([request.userId, row.kind, row.description, row.category, String(row.amountCents), row.occurredOn, String(index)].join('|'))
+        .digest('hex')
+        .slice(0, 36),
+      userId: request.userId,
+      kind: row.kind,
+      description: row.description,
+      category: row.category,
+      amountCents: row.amountCents,
+      occurredOn: row.occurredOn,
+    }));
+    const imported = await store.createTransactionsBatch(inputs);
     await store.audit({ userId: request.userId, action: 'import-transactions', resource: 'transaction' });
     void reply.send({ imported, skipped: result.errors.length, errors: result.errors });
   });

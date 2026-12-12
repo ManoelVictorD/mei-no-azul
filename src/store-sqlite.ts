@@ -208,6 +208,29 @@ export class SqliteStore implements Store {
     return row;
   }
 
+  async createTransactionsBatch(inputs: Array<{
+    id: string; userId: string; kind: 'receita' | 'despesa'; description: string;
+    category: string; amountCents: number; occurredOn: string;
+  }>): Promise<number> {
+    // Transação + INSERT OR IGNORE (auditoria 12/12): falha no meio não
+    // deixa importação parcial; reenviar o mesmo CSV não duplica.
+    const insert = this.db.prepare(
+      'INSERT OR IGNORE INTO transactions (id, user_id, kind, description, category, amount_cents, occurred_on, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)',
+    );
+    const runAll = this.db.transaction((rows: typeof inputs) => {
+      let inserted = 0;
+      for (const input of rows) {
+        const result = insert.run(
+          input.id, input.userId, input.kind, input.description, input.category,
+          input.amountCents, input.occurredOn, nowIso(),
+        );
+        inserted += result.changes;
+      }
+      return inserted;
+    });
+    return runAll(inputs);
+  }
+
   async listTransactions(userId: string, filter: { year?: number; month?: number; kind?: string; limit?: number; offset?: number }): Promise<TransactionRow[]> {
     const where: string[] = ['user_id = ?'];
     const params: Array<string | number> = [userId];

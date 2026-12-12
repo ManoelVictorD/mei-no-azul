@@ -145,6 +145,16 @@ export interface Store {
     amountCents: number;
     occurredOn: string;
   }): Promise<TransactionRow>;
+  /** Importação em lote idempotente: ids determinísticos, duplicados ignorados. Devolve quantos entraram. */
+  createTransactionsBatch(inputs: Array<{
+    id: string;
+    userId: string;
+    kind: 'receita' | 'despesa';
+    description: string;
+    category: string;
+    amountCents: number;
+    occurredOn: string;
+  }>): Promise<number>;
   listTransactions(userId: string, filter: { year?: number; month?: number; kind?: string; limit?: number; offset?: number }): Promise<TransactionRow[]>;
   countTransactions(userId: string, filter: { year?: number; month?: number; kind?: string }): Promise<number>;
   findTransaction(userId: string, id: string): Promise<TransactionRow | null>;

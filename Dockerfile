@@ -12,7 +12,7 @@
 # o runtime só precisa do node. Pacotes do SO são atualizados no build.
 # Nenhum segredo na imagem: credenciais só por variável de ambiente.
 
-FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS build
+FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS build
 WORKDIR /app
 # Ferramentas de build: só no estágio de build, para compilar o
 # better-sqlite3 caso não haja prebuild para a plataforma.
@@ -29,7 +29,7 @@ COPY web ./web
 RUN npm --prefix web run build
 RUN npm prune --omit=dev
 
-FROM node:24.24.0-trixie-slim@sha256:dba4ec110a0d6a2f5c030319586a231e634325e344b80577e25f9cbf303aa6f7 AS runtime
+FROM node:26.14.0-trixie-slim@sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389 AS runtime
 ENV NODE_ENV=production
 WORKDIR /app
 # Atualiza os pacotes do SO (corrige as CVEs com fix disponível) e remove

@@ -79,7 +79,7 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 | A29 PWA / service worker | N/A | Não é PWA; sem service worker |
 | A30 Mapa OWASP | ✅ | Tabela na §3 acima |
 | A31 Security Advisor + teste A/B | ⚠️ | Adaptado: sem Supabase; o equivalente é o teste de IDOR A/B no CI (usuário A vs B) — ✅ nos testes |
-| A49 Canary token | ✅ | Tripwire plantada 11/12 — URL: http://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp; alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). |
+| A49 Canary token | ✅ | Tripwire plantada 11/12 — URL: https://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp alerta para victorduarterabelo@gmail.com (tipo URL, nunca credencial). |
 | B1 Autenticação forte | ✅* | argon2id; senha mín. 12 + HIBP; e-mail de confirmação: *ver exceção E4 (sem SMTP próprio na v1) |
 | B2 Autorização (RLS) | ✅* | Sem RLS (SQLite/Postgres próprio, não BaaS): autorização por `user_id` no SQL + testes A/B |
 | B3 Criptografia em trânsito | ✅ | TLS em produção; `DATABASE_URL` com SSL (ver E1) |

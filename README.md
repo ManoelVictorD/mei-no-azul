@@ -91,7 +91,7 @@ npm run lint && npm run typecheck
 - Sem segredo no código: credenciais só por variável de ambiente (ver `.env.example`).
 
 Detalhes: `SECURITY.md` (como reportar vulnerabilidade) e `THREAT-MODEL.md` (modelo de ameaças, checklist da baseline e teste adversário). O teste adversário executado antes desta v1 está em `docs/teste-adversario.md`.
-- **Canary token (A49):** tripwire de detecção — http://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.
 
 ## Estrutura
 

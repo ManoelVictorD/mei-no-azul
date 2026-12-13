@@ -22,7 +22,7 @@
 | Usuário autenticado malicioso | IDOR (ler/editar dado de outro MEI) | Toda query filtrada por `user_id` no SQL; testes de IDOR no CI |
 | Usuário autenticado malicioso | CSRF | Double-submit cookie + header em toda mutação; `SameSite=Lax` |
 | Atacante com sessão roubada | Uso da sessão | Expiração de 1 h + renovação deslizante; troca de senha revoga outras sessões; logout revoga no servidor |
-| Atacante na rede | Interceptação | TLS em produção (HSTS); cookie `Secure` em produção; `DATABASE_URL` com SSL (`ssl: { rejectUnauthorized: false }` — ver exceção E1) |
+| Atacante na rede | Interceptação | TLS em produção (HSTS); cookie `Secure` em produção; `DATABASE_URL` com SSL verificado (`sslmode=require` ⇒ `ssl: true`, certificado conferido — E1 encerrada em 13/12/2026) |
 | Fornecedor / dependência | Vulnerabilidade em lib | `npm audit` bloqueante (HIGH/CRITICAL) no CI + Dependabot + Trivy na imagem |
 | Desenvolvedor / CI | Segredo commitado | Gitleaks bloqueante (histórico completo) + secret scanning + push protection |
 | Operador | Dado inconsistente derruba o app | Validação Zod + null checks; erro tratado com mensagem genérica (nunca stack trace) |
@@ -105,7 +105,8 @@ Legenda: ✅ PASSA · ⚠️ EXCEÇÃO (registrada abaixo) · N/A (não se aplic
 
 ## 5. Exceções registradas
 
-### E1 — Postgres com `ssl: { rejectUnauthorized: false }` só em `sslmode=require` (B3)
+### E1 — Postgres com `ssl: { rejectUnauthorized: false }` só em `sslmode=require` (B3) — ENCERRADA em 13/12/2026
+- **Resolução:** auditoria integral de 13/12/2026 (frente 4): `sslmode=require` agora usa `ssl: true` (verificação de certificado contra a CA do sistema) em `src/store-pg.ts`, igual a `verify-ca`/`verify-full`. Nenhum caminho aceita certificado falso. Exceção encerrada; B3 passa integralmente.
 - **Item:** B3 — TLS com certificado válido na conexão com o banco.
 - **Motivo:** SSL só é ativado quando a `DATABASE_URL` pede (`?sslmode=require`, `verify-ca` ou `verify-full`). Com `sslmode=require`, o certificado do banco gerenciado pode ser autoassinado e `rejectUnauthorized: false` evita quebrar a conexão; a conexão continua criptografada (TLS) — só não valida a cadeia. Com `verify-ca`/`verify-full` a cadeia É validada (`ssl: true`). Sem `sslmode` (Postgres local, docker-compose, CI) não há SSL — um Postgres sem SSL recusa conexão SSL ("The server does not support SSL connections", visto no CI em 07/12/2026).
 - **Risco aceito:** MITM na conexão app↔banco se a rede for comprometida e o atacante apresentar certificado falso, só quando `sslmode=require` for usado. Em produção com banco na mesma rede privada (Docker Compose), o risco é baixo.

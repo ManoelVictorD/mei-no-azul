@@ -132,12 +132,14 @@ export class PostgresStore implements Store {
     // SSL for forçado. Postgres gerenciado (Neon, Supabase, RDS...):
     // acrescente ?sslmode=require à DATABASE_URL.
     const sslmode = new URL(connectionString).searchParams.get('sslmode');
+    // require/verify-ca/verify-full: TLS com verificação de certificado
+    // (ssl: true = rejectUnauthorized). Nunca rejectUnauthorized: false —
+    // isso aceitaria certificado falso de um MITM (baseline B3, exceção
+    // E1 encerrada na auditoria integral de 13/12/2026).
     const ssl =
-      sslmode === 'verify-ca' || sslmode === 'verify-full'
+      sslmode === 'require' || sslmode === 'verify-ca' || sslmode === 'verify-full'
         ? true
-        : sslmode === 'require'
-          ? { rejectUnauthorized: false }
-          : undefined;
+        : undefined;
     this.pool = new Pool({ connectionString, ...(ssl !== undefined ? { ssl } : {}) });
   }
 

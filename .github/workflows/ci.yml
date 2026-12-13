@@ -13,6 +13,7 @@ jobs:
   lint-test:
     name: lint + typecheck + testes + build
     runs-on: ubuntu-24.04
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -44,6 +45,7 @@ jobs:
   test-pg:
     name: testes de integração (Postgres)
     runs-on: ubuntu-24.04
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     services:
       postgres:
         image: postgres:16-alpine@sha256:f2f98726820d0342055351c6e9d36e705f5bfffb3dd53ff556325114b08afb6d
@@ -77,6 +79,7 @@ jobs:
   gitleaks:
     name: gitleaks (histórico completo)
     runs-on: ubuntu-24.04
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -99,6 +102,7 @@ jobs:
   docker:
     name: build da imagem + Trivy
     runs-on: ubuntu-24.04
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     needs: lint-test
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -131,6 +135,7 @@ jobs:
   semgrep:
     name: Semgrep (SAST)
     runs-on: ubuntu-24.04
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     permissions:
       contents: read
       security-events: write
@@ -152,6 +157,7 @@ jobs:
     name: dependency review (PR)
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     permissions:
       contents: read
     steps:
@@ -165,6 +171,7 @@ jobs:
   lockfile:
     name: Verificar actions.lock
     runs-on: ubuntu-latest
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     permissions:
       contents: read
     steps:
@@ -184,6 +191,7 @@ jobs:
   zizmor:
     name: Zizmor (auditoria dos workflows)
     runs-on: ubuntu-24.04
+    timeout-minutes: 15 # CG-010: todo job tem timeout
     permissions:
       contents: read
     steps:

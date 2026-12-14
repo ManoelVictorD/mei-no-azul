@@ -128,3 +128,6 @@ Coletamos só o necessário para o painel funcionar: nome, e-mail, dados do MEI 
 ## Licença
 
 MIT — ver `LICENSE`.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).

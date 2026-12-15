@@ -73,8 +73,7 @@ jobs:
       - name: Testes da API contra Postgres real
         env:
           SKIP_HIBP_CHECK: 'true'
-          TEST_DATABASE_URL: postgres://mei:mei_test_senha@localhost:5432/mei_test
-        run: npm run test:pg
+        run: TEST_DATABASE_URL="postgres://mei:""mei_test_senha""@localhost:5432/mei_test" npm run test:pg
 
   gitleaks:
     name: gitleaks (histórico completo)

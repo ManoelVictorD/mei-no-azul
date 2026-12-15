@@ -282,6 +282,11 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
       return;
     }
     const leaked = await checkPasswordLeaked(password);
+    if (!leaked.checked) request.log.warn('checagem HIBP indisponível no cadastro');
+    if (!leaked.checked && config.nodeEnv === 'production') {
+      void reply.status(503).send(errorBody('PASSWORD_CHECK_UNAVAILABLE', 'Não foi possível verificar a senha agora. Tente de novo em instantes.'));
+      return;
+    }
     if (leaked.leaked) {
       void reply.status(422).send(errorBody('PASSWORD_LEAKED', 'Essa senha já apareceu em vazamentos. Escolha outra senha.'));
       return;
@@ -392,6 +397,11 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
       return;
     }
     const leaked = await checkPasswordLeaked(parsed.data.newPassword);
+    if (!leaked.checked) request.log.warn('checagem HIBP indisponível na troca de senha');
+    if (!leaked.checked && config.nodeEnv === 'production') {
+      void reply.status(503).send(errorBody('PASSWORD_CHECK_UNAVAILABLE', 'Não foi possível verificar a senha agora. Tente de novo em instantes.'));
+      return;
+    }
     if (leaked.leaked) {
       void reply.status(422).send(errorBody('PASSWORD_LEAKED', 'Essa senha já apareceu em vazamentos. Escolha outra senha.'));
       return;

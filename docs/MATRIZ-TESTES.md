@@ -48,3 +48,17 @@ nomeado com dono e prazo. Camada com GAP não é conformidade declarada.
 | Firmware/HIL | N/A | sem firmware/hardware |
 
 GAPs abertos nesta data (dono Pôti, prazo 2026-12-21): E2E/UI, Acessibilidade, Visual/regressão, Performance, Carga, Estresse, Soak, Spike, Pentest, Mutação, Snapshot, Compatibilidade, Dispositivo, Responsivo, Backup/restore, Caos/resiliência, Observabilidade, Smoke/sanidade, i18n.
+
+## Elevação onda 3 (16/12/2026) — evidência executável (não-visual)
+
+| Camada | Ferramenta real + comando | Resultado medido |
+|---|---|---|
+| Coverage | @vitest/coverage-v8, `vitest run --coverage` no CI, thresholds ratchet linhas 57, statements 56, funções 55, branches 48 | linhas 57,8% / statements 56,7% / funções 55,8% / branches 48,3% (src) |
+| Mutação | `scripts/mutation-check.mjs` + `mutation.config.json` (3 mutantes, score_break 100, restauração por hash) no CI | 3/3 mortos, score 100% |
+| Performance | p95 do motor em teste de elevação (orçamento 500ms) | dentro do orçamento |
+| Snapshot | snapshot Vitest versionado (`__snapshots__/elevacao-onda3.test.ts.snap`) | verde |
+| Frescor de dados | `data/frescor.json` + `scripts/frescor-check.mjs` no CI e em `atualiza-dados.yml` (semanal); constantes fiscais DAS 2026 (Receita/Simples) | dentro da validade |
+
+Axe/visual/monolito com mudança de interface: **aguardando** — pausa de design de 16/12/2026; nenhuma mudança visual/interface nesta onda. Os GAPs dessas camadas seguem nomeados acima, sem alegação de fechamento.
+Os demais GAPs nomeados acima seguem abertos com dono/prazo (regra 23);
+nada aqui declara o repositório impecável.

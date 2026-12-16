@@ -1,0 +1,14 @@
+// Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
+
+exports[`elevação onda 3 > snapshot das constantes fiscais 2026 1`] = `
+{
+  "DAS_2026_CENTS": {
+    "caminhoneiro": 19552,
+    "comercio": 8205,
+    "misto": 8705,
+    "servicos": 8605,
+  },
+  "DAS_DUE_DAY": 20,
+  "SIMPLES_CEILING_CENTS_2026": 8100000,
+}
+`;

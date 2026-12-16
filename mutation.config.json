@@ -1,0 +1,41 @@
+{
+  "score_break": 100,
+  "mutantes": [
+    {
+      "nome": "teto-simples",
+      "arquivo": "src/constants.ts",
+      "de": "export const SIMPLES_CEILING_CENTS_2026 = 8_100_000;",
+      "para": "export const SIMPLES_CEILING_CENTS_2026 = 8_000_000;",
+      "comando": [
+        "npx",
+        "vitest",
+        "run",
+        "src/__tests__/elevacao-onda3.test.ts"
+      ]
+    },
+    {
+      "nome": "das-comercio",
+      "arquivo": "src/constants.ts",
+      "de": "comercio: 8205,",
+      "para": "comercio: 8206,",
+      "comando": [
+        "npx",
+        "vitest",
+        "run",
+        "src/__tests__/elevacao-onda3.test.ts"
+      ]
+    },
+    {
+      "nome": "das-vencimento",
+      "arquivo": "src/constants.ts",
+      "de": "export const DAS_DUE_DAY = 20;",
+      "para": "export const DAS_DUE_DAY = 21;",
+      "comando": [
+        "npx",
+        "vitest",
+        "run",
+        "src/__tests__/elevacao-onda3.test.ts"
+      ]
+    }
+  ]
+}

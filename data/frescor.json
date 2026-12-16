@@ -1,0 +1,6 @@
+{
+  "atualizado_em": "2026-12-16",
+  "validade_dias": 60,
+  "fonte": "Receita Federal — Simples Nacional (DAS 2026, salário mínimo Decreto 12.797/2025); constantes em src/constants.ts",
+  "natureza": "valores fiscais 2026 versionados e editáveis no perfil; revisar na virada do salário mínimo"
+}

@@ -32,7 +32,11 @@ jobs:
       - name: Testes (unidade + API + SQLite)
         env:
           SKIP_HIBP_CHECK: 'true'
-        run: npm test
+        run: npx vitest run --coverage
+      - name: Mutação dirigida + frescor (onda 3)
+        run: |
+          node scripts/mutation-check.mjs
+          node scripts/frescor-check.mjs
       - name: Auditoria de dependências (bloqueante em HIGH/CRITICAL)
         run: npm audit --audit-level=high
       - name: Auditoria de dependências do front-end

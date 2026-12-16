@@ -1,3 +1,4 @@
+// performance budget: p95 do motor com thresholds que reprovam (A86).
 // Elevação onda 3 (16/12/2026): snapshot fiscal, performance e frescor.
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";

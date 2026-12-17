@@ -147,14 +147,14 @@ export function LoginPage({ onLoggedIn }: { onLoggedIn: () => void }) {
               >
                 Explorar com a conta de demonstração
               </button>
-              <p className="mt-2 text-center text-xs text-slate-500">
+              <p className="mt-2 text-center text-xs text-slate-600">
                 Demonstração local com dados de exemplo. A conta demo só existe quando o servidor é iniciado com SEED_DEMO=true.
               </p>
             </div>
           )}
         </div>
 
-        <p className="mt-6 text-center text-xs leading-relaxed text-slate-500">
+        <p className="mt-6 text-center text-xs leading-relaxed text-slate-600">
           O MEI no Azul trabalha com os dados que você informa ou importa. Ele <strong>não consulta os portais do governo</strong> (que exigem login gov.br) — o valor é ver tudo junto, com alertas, antes do problema virar exclusão do Simples ou dívida ativa.
         </p>
       </div>

@@ -86,6 +86,8 @@ function Shell() {
 
   const refreshMe = useCallback(async () => {
     try {
+      const sessao = await api.session();
+      if (!sessao.authenticated) { setMe(null); return; }
       const data = await api.me();
       setMe(data);
     } catch {

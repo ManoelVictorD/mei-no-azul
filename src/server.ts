@@ -185,7 +185,7 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
         scriptSrc: ["'self'"],
         styleSrc: ["'self'"],
         imgSrc: ["'self'", 'data:'],
-        fontSrc: ["'self'"],
+        fontSrc: ["'self'", 'data:'], // Fontsource embute woff2 data: (auditoria 17/12)
         connectSrc: ["'self'"],
         frameAncestors: ["'none'"],
         baseUri: ["'self'"],
@@ -224,20 +224,27 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
       return;
     }
     const token = request.cookies[SESSION_COOKIE];
+    const sondaSessao = url.startsWith('/v1/session');
     if (!token) {
-      void reply.status(401).send(errorBody('UNAUTHORIZED', 'Sessão expirada ou inexistente. Entre novamente.'));
+      if (!sondaSessao) {
+        void reply.status(401).send(errorBody('UNAUTHORIZED', 'Sessão expirada ou inexistente. Entre novamente.'));
+      }
       return;
     }
     const session = await store.findSessionByTokenHash(hashToken(token));
     if (!session || session.revoked === 1 || new Date(session.expires_at).getTime() <= Date.now()) {
       clearSessionCookies(reply, config);
-      void reply.status(401).send(errorBody('UNAUTHORIZED', 'Sessão expirada ou inexistente. Entre novamente.'));
+      if (!sondaSessao) {
+        void reply.status(401).send(errorBody('UNAUTHORIZED', 'Sessão expirada ou inexistente. Entre novamente.'));
+      }
       return;
     }
     const user = await store.findUserById(session.user_id);
     if (!user) {
       clearSessionCookies(reply, config);
-      void reply.status(401).send(errorBody('UNAUTHORIZED', 'Sessão expirada ou inexistente. Entre novamente.'));
+      if (!sondaSessao) {
+        void reply.status(401).send(errorBody('UNAUTHORIZED', 'Sessão expirada ou inexistente. Entre novamente.'));
+      }
       return;
     }
     request.userId = user.id;
@@ -410,6 +417,12 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
     await store.revokeAllSessionsForUser(user.id, request.sessionId);
     await store.audit({ userId: user.id, action: 'change-password', resource: 'user', resourceId: user.id });
     void reply.send({ ok: true });
+  });
+
+  // Sonda de sessão sem 401: a tela inicial não gera erro de console
+  // para visitante deslogado (auditoria especializada 17/12/2026).
+  app.get('/v1/session', async (request, reply) => {
+    void reply.send({ authenticated: isAuthed(request) });
   });
 
   app.get('/v1/me', async (request, reply) => {

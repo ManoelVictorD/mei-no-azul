@@ -165,6 +165,7 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ currentPassword, newPassword }),
     }),
+  session: () => request<{ authenticated: boolean }>('/v1/session'),
   me: () => request<Me>('/v1/me'),
   saveProfile: (profile: {
     businessName: string;

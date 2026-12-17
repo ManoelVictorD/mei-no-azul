@@ -22,3 +22,23 @@ InnerHTML auditado por grep e leitura: nenhuma ocorrência insegura.
 | AUD-07 | PASSA | teste ponta a ponta perfil→DAS→lançamentos→saúde→dívidas→checklist→auditoria verde |
 | AUD-08 | PASSA | referência→decisão→evidência: arsenal dashboards-modernos-referencias-ideias.md (medidor/semáforo como metáfora) → Gauge/semáforo de saúde; constantes fiscais com fonte Receita/Simples em src/constants.ts → DAS/teto exibidos; docs/arquitetura.md → Fastify+cookie/CSRF |
 | AUD-09 | NÃO PASSA | aguardando cético independente (outro agente re-audita do zero; sem autoaprovação) |
+
+## AUD-09 — cético independente (17/12/2026)
+
+Independência: agente diferente do auditor/construtor do lote; fonte viva
+conferida antes da leitura dos vereditos AUD-01..08 (tarball do HEAD remoto,
+captura própria, suíte própria), folha de contato desktop+mobile olhada
+procurando gêmeo/arquétipo repetido não apontado.
+Evidência: `hidden_files/auditoria-especializada-2026-12-17-0530/evidencia/cetico-c/`.
+Tentativas de refutação: (1) AUD-01 gêmeo de login — folha de contato tem
+outros logins centrados (titular-direto, estoque-zero, cobra-pix), mas o
+arquétipo aqui é medidor de saúde do MEI com abas Entrar/Criar conta,
+partículas e azul fiscal próprio; diferença não é só paleta — não prospera.
+(2) AUD-02/05 captura própria do servidor real (dist) desktop/tablet/mobile:
+overflowX 0, console zero nos três — não prospera. (3) AUD-04 axe próprio
+WCAG 2.1 AA desktop+mobile: 0 violações — não prospera. (4) AUD-05/06/07
+suíte própria vitest 44/44 verde (1ª rodada 5 falhas `database or disk is
+full` eram /tmp de 512 MB cheio do ambiente; re-rodada com TMPDIR no
+workspace: 44/44); innerHTML inseguro 0 por grep; segredo hardcoded 0.
+Nenhuma refutação prosperou.
+| AUD-09 | PASSA | cético independente: captura/suíte/axe próprios verdes, folha de contato sem gêmeo não apontado, nenhuma refutação prosperou |

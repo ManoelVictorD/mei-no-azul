@@ -207,3 +207,28 @@ jobs:
           inputs: .github/workflows/
           advanced-security: false
           online-audits: false
+
+  qa-visual:
+    name: QA visual (axe + 3 viewports + console-zero + regressão visual + estados)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15 # CG-010: todo job tem timeout
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24.24.0
+          cache: npm
+      - name: Instalar dependências
+        run: npm ci
+      - name: Build do front-end
+        run: npm run build:web
+      - name: Confirmar Chrome do runner
+        run: google-chrome --version
+      - name: QA visual (axe, viewports, console-zero, baseline, estados)
+        env:
+          CHROMIUM_EXECUTABLE: /usr/bin/google-chrome
+        run: node scripts/qa-visual.mjs

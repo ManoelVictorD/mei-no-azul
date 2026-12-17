@@ -126,7 +126,7 @@ export function HealthGauge({ nota, status }: { nota: number | null; status: 've
         </text>
       </svg>
       <div className="relative -mt-6 text-center">
-        <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-white shadow-lg ${status === 'verde' ? 'bg-emerald-500' : status === 'amarelo' ? 'bg-amber-500' : status === 'vermelho' ? 'bg-red-500' : 'bg-slate-400'} ${status === 'verde' ? 'anim-brilho' : ''}`}>
+        <span className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-bold text-white shadow-lg ${status === 'verde' ? 'bg-emerald-700' : status === 'amarelo' ? 'bg-amber-700' : status === 'vermelho' ? 'bg-red-700' : 'bg-slate-600'} ${status === 'verde' ? 'anim-brilho' : ''}`}>
           <span className="h-2 w-2 rounded-full bg-white" />
           {statusText(status)}
         </span>

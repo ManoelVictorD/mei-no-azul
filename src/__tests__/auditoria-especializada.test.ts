@@ -15,7 +15,9 @@ describe("auditoria especializada 17/12 — contraste do login", () => {
 
   it("CSP permite fonte data: e existe sonda de sessão sem 401", () => {
     const server = readFileSync(new URL("../server.ts", import.meta.url), "utf8");
+    // Rota extraída para src/routes/auth.ts (monolito, auditoria quíntupla 17/12).
+    const authRoutes = readFileSync(new URL("../routes/auth.ts", import.meta.url), "utf8");
     expect(server).toContain("fontSrc: [\"'self'\", 'data:']");
-    expect(server).toContain("app.get('/v1/session'");
+    expect(authRoutes).toContain("app.get('/v1/session'");
   });
 });

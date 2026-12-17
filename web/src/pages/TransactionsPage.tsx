@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, ApiException, type Transaction } from '../lib/api';
 import { brl, formatDateBR, parseBrlToCents } from '../lib/format';
+import { EmptyState, ErrorState, LoadingState } from '../components/StateViews';
 
 const CATEGORIES = ['Vendas', 'Serviços', 'Insumos', 'Aluguel', 'Operacional', 'Transporte', 'Impostos', 'Pessoal', 'Outros'];
 
@@ -13,6 +14,7 @@ export function TransactionsPage() {
   const [total, setTotal] = useState(0);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  const [loading, setLoading] = useState(true);
 
   const [formKind, setFormKind] = useState<'receita' | 'despesa'>('receita');
   const [description, setDescription] = useState('');
@@ -26,6 +28,7 @@ export function TransactionsPage() {
   const [showImport, setShowImport] = useState(false);
 
   const load = useCallback(async () => {
+    setLoading(true);
     try {
       const data = await api.listTransactions({ year, month, kind: kind || undefined, limit: 200 });
       setItems(data.items);
@@ -33,6 +36,8 @@ export function TransactionsPage() {
       setError('');
     } catch {
       setError('Não foi possível carregar os lançamentos.');
+    } finally {
+      setLoading(false);
     }
   }, [year, month, kind]);
 
@@ -222,10 +227,12 @@ export function TransactionsPage() {
             </div>
           </div>
 
-          {items.length === 0 ? (
-            <p className="mt-6 rounded-2xl bg-blue-50 px-4 py-3 text-sm text-slate-600">
-              Nenhum lançamento neste filtro. Registre o primeiro ao lado — ou importe o CSV do seu banco.
-            </p>
+          {loading ? (
+            <div className="mt-6"><LoadingState label="Carregando lançamentos…" /></div>
+          ) : error && items.length === 0 ? (
+            <div className="mt-6"><ErrorState message={error} onRetry={() => { void load(); }} /></div>
+          ) : items.length === 0 ? (
+            <EmptyState message="Nenhum lançamento neste filtro. Registre o primeiro ao lado — ou importe o CSV do seu banco." />
           ) : (
             <ul className="mt-4 space-y-2">
               {items.map((tx) => (

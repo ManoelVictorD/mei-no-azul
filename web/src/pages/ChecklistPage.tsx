@@ -1,13 +1,16 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api, type ChecklistItem } from '../lib/api';
+import { EmptyState, ErrorState, LoadingState } from '../components/StateViews';
 
 export function ChecklistPage() {
   const [items, setItems] = useState<ChecklistItem[]>([]);
   const [done, setDone] = useState(0);
   const [total, setTotal] = useState(0);
   const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
 
   const load = useCallback(async () => {
+    setLoading(true);
     try {
       const data = await api.checklist();
       setItems(data.items);
@@ -16,6 +19,8 @@ export function ChecklistPage() {
       setError('');
     } catch {
       setError('Não foi possível carregar o checklist.');
+    } finally {
+      setLoading(false);
     }
   }, []);
 
@@ -41,7 +46,11 @@ export function ChecklistPage() {
         </p>
       </div>
 
-      {error && <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
+      {error && <ErrorState message={error} onRetry={() => { void load(); }} />}
+      {loading && <LoadingState label="Carregando o checklist…" />}
+      {!loading && !error && items.length === 0 && (
+        <EmptyState message="Nenhum item de checklist por aqui ainda. Recarregue a página para tentar de novo." />
+      )}
 
       <section className="mx-auto max-w-2xl rounded-3xl border border-blue-100 bg-white p-6 shadow-sm">
         <div className="flex items-center justify-between">

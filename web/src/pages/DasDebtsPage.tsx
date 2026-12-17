@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import { api, ApiException, type DasRecord, type Debt } from '../lib/api';
 import { brl, competenciaLabel, formatDateBR, parseBrlToCents } from '../lib/format';
 import { StatusPill } from '../components/Gauge';
+import { EmptyState, ErrorState, LoadingState } from '../components/StateViews';
 
 const DEBT_STATUS: Array<{ value: Debt['status']; label: string }> = [
   { value: 'aberta', label: 'Aberta' },
@@ -17,6 +18,7 @@ export function DasDebtsPage() {
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
   const [generating, setGenerating] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   const [origin, setOrigin] = useState('');
   const [description, setDescription] = useState('');
@@ -26,6 +28,7 @@ export function DasDebtsPage() {
   const [editingId, setEditingId] = useState<string | null>(null);
 
   const load = useCallback(async () => {
+    setLoading(true);
     try {
       const [d, b] = await Promise.all([api.listDas(year), api.listDebts()]);
       setDas(d.items);
@@ -33,6 +36,8 @@ export function DasDebtsPage() {
       setError('');
     } catch {
       setError('Não foi possível carregar DAS e dívidas.');
+    } finally {
+      setLoading(false);
     }
   }, [year]);
 
@@ -128,7 +133,8 @@ export function DasDebtsPage() {
         </p>
       </div>
 
-      {error && <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>}
+      {error && <ErrorState message={error} onRetry={() => { void load(); }} />}
+      {loading && <LoadingState label="Carregando DAS e dívidas…" />}
       {notice && <p role="status" className="rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-medium text-emerald-700">{notice}</p>}
 
       <section className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm">
@@ -147,11 +153,9 @@ export function DasDebtsPage() {
           </button>
         </div>
 
-        {das.length === 0 ? (
-          <p className="mt-4 rounded-2xl bg-blue-50 px-4 py-3 text-sm text-slate-600">
-            Nenhuma guia gerada ainda. Clique em “Gerar as 12 guias do ano” — o valor vem do seu perfil (atividade e DAS informado).
-          </p>
-        ) : (
+        {!loading && das.length === 0 ? (
+          <EmptyState message="Nenhuma guia gerada ainda. Clique em “Gerar as 12 guias do ano” — o valor vem do seu perfil (atividade e DAS informado)." />
+        ) : das.length === 0 ? null : (
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {das.map((d) => (
               <div
@@ -228,11 +232,9 @@ export function DasDebtsPage() {
             <h3 className="font-extrabold text-blue-900">Dívidas</h3>
             <p className="text-sm font-bold text-slate-700">Em aberto: <span className={totalAberto > 0 ? 'text-red-600' : 'text-emerald-600'}>{brl(totalAberto)}</span></p>
           </div>
-          {debts.length === 0 ? (
-            <p className="mt-4 rounded-2xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
-              Nenhuma dívida registrada. Se tiver débito no Simples Nacional, registre aqui para o painel acompanhar — e confira o valor exato no Portal do Simples / e-CAC.
-            </p>
-          ) : (
+          {!loading && debts.length === 0 ? (
+            <EmptyState message="Nenhuma dívida registrada. Se tiver débito no Simples Nacional, registre aqui para o painel acompanhar — e confira o valor exato no Portal do Simples / e-CAC." />
+          ) : debts.length === 0 ? null : (
             <ul className="mt-4 space-y-2">
               {debts.map((d) => (
                 <li key={d.id} className="flex items-center justify-between gap-3 rounded-2xl border border-slate-100 px-4 py-3">

@@ -4,6 +4,7 @@ import { api, type AreaSaude, type HealthData, type Me } from '../lib/api';
 import { brl } from '../lib/format';
 import { HealthGauge, StatusPill, statusColor } from '../components/Gauge';
 import { MonthlyChart } from '../components/MonthlyChart';
+import { ErrorState, LoadingState } from '../components/StateViews';
 
 const AREA_ICONS: Record<AreaSaude['area'], string> = {
   das: '🧾',
@@ -57,6 +58,7 @@ export function DashboardPage({ me, onNeedProfile }: { me: Me; onNeedProfile: ()
   const [data, setData] = useState<HealthData | null>(null);
   const [error, setError] = useState('');
   const now = new Date();
+  const [reload, setReload] = useState(0);
   const [year, setYear] = useState(now.getFullYear());
   const [month, setMonth] = useState(now.getMonth() + 1);
 
@@ -66,21 +68,13 @@ export function DashboardPage({ me, onNeedProfile }: { me: Me; onNeedProfile: ()
       .then((d) => { if (alive) setData(d); })
       .catch(() => { if (alive) setError('Não foi possível carregar o painel. Recarregue a página.'); });
     return () => { alive = false; };
-  }, [year, month]);
+  }, [year, month, reload]);
 
   if (error) {
-    return <p role="alert" className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-medium text-red-700">{error}</p>;
+    return <ErrorState message={error} onRetry={() => { setError(''); setReload((v) => v + 1); }} />;
   }
   if (!data) {
-    return (
-      <div className="space-y-4">
-        <div className="h-8 w-64 animate-pulse rounded-lg bg-blue-100" />
-        <div className="grid gap-4 lg:grid-cols-3">
-          <div className="h-72 animate-pulse rounded-3xl bg-white/70" />
-          <div className="h-72 animate-pulse rounded-3xl bg-white/70 lg:col-span-2" />
-        </div>
-      </div>
-    );
+    return <LoadingState label="Carregando o painel…" />;
   }
   if (!data.profile || !data.health) {
     return (
@@ -169,7 +163,7 @@ export function DashboardPage({ me, onNeedProfile }: { me: Me; onNeedProfile: ()
         <section className="lg:col-span-2">
           <div className="mb-3 flex items-center justify-between">
             <h3 className="text-base font-extrabold text-blue-900">Semáforo por área</h3>
-            <span className="text-xs text-slate-500">Toque num cartão para ver o detalhe</span>
+            <span className="text-xs text-slate-600">Toque num cartão para ver o detalhe</span>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
             {health.areas.map((area, i) => (

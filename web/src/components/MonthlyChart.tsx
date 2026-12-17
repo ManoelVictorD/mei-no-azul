@@ -39,7 +39,7 @@ export function MonthlyChart({ series }: { series: MonthPoint[] }) {
   const ticks = [0, 0.25, 0.5, 0.75, 1].map((f) => Math.round(maxValue * f));
 
   return (
-    <div className="w-full overflow-x-auto">
+    <div className="w-full overflow-x-auto" tabIndex={0} role="region" aria-label="Gráfico de receitas e despesas por mês (rolável)">
       <svg viewBox={`0 0 ${width} ${height}`} className="min-w-[640px] w-full" role="img" aria-label="Gráfico de receitas e despesas por mês">
         {ticks.map((t) => (
           <g key={t}>

@@ -25,8 +25,8 @@ function Layout({ me, onLogout, children }: { me: Me; onLogout: () => void; chil
           <Link to="/" className="flex items-center gap-2.5">
             <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-blue-700 text-lg font-extrabold text-white shadow-lg shadow-blue-700/30">M</span>
             <span className="leading-tight">
-              <span className="block text-lg font-extrabold tracking-tight text-blue-900">MEI no Azul</span>
-              <span className="block text-[11px] font-semibold text-emerald-600">DAS · dívidas · teto · caixa</span>
+              <h1 className="block text-lg font-extrabold tracking-tight text-blue-900">MEI no Azul</h1>
+              <span className="block text-[11px] font-semibold text-emerald-700">DAS · dívidas · teto · caixa</span>
             </span>
           </Link>
           <div className="flex items-center gap-3">
@@ -110,7 +110,7 @@ function Shell() {
 
   if (loading) {
     return (
-      <div className="flex min-h-screen items-center justify-center">
+      <div className="flex min-h-screen items-center justify-center" role="status" aria-busy="true" aria-label="Carregando o painel">
         <div className="text-center">
           <div className="mx-auto mb-3 h-12 w-12 animate-pulse rounded-3xl bg-blue-700" />
           <p className="text-sm font-semibold text-slate-500">Carregando o painel…</p>

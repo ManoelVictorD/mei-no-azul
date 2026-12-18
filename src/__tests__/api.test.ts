@@ -96,6 +96,17 @@ describe('saúde e rotas públicas', () => {
     expect(res.statusCode).toBe(200);
     expect(res.json().status).toBe('ok');
   });
+
+  it('CSP por header: script-src só self, sem unsafe-inline/eval (ESP-04 18/12)', async () => {
+    const res = await app.inject({ method: 'GET', url: '/health' });
+    const csp = String(res.headers['content-security-policy'] ?? '');
+    const scriptSrc = csp.split(';').map((d) => d.trim()).find((d) => d.startsWith('script-src')) ?? '';
+    expect(scriptSrc).toBe("script-src 'self'");
+    expect(csp).toContain("default-src 'self'");
+    expect(csp).toContain("frame-ancestors 'none'");
+    expect(csp).not.toContain('unsafe-inline');
+    expect(csp).not.toContain('unsafe-eval');
+  });
 });
 
 describe('autenticação', () => {

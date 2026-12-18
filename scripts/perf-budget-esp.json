@@ -1,0 +1,8 @@
+{
+  "paths": [
+    "web/index.html",
+    "web/src"
+  ],
+  "maxBytes": 102346,
+  "nota": "medido 18/12/2026: 93042 bytes; budget = medido +10% (ratchet ESP-15)"
+}

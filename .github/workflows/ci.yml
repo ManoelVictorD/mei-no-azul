@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
     branches: [main]
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -24,7 +27,7 @@ jobs:
           node-version: 24.24.0
           cache: npm
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Lint
         run: npm run lint
       - name: Typecheck
@@ -73,7 +76,7 @@ jobs:
           node-version: 24.24.0
           cache: npm
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Testes da API contra Postgres real
         env:
           SKIP_HIBP_CHECK: 'true'
@@ -223,7 +226,7 @@ jobs:
           node-version: 24.24.0
           cache: npm
       - name: Instalar dependências
-        run: npm ci
+        run: npm ci --ignore-scripts
       - name: Build do front-end
         run: npm run build:web
       - name: Confirmar Chrome do runner

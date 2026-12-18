@@ -12,6 +12,7 @@ import {
 import { changePasswordSchema, loginSchema, registerSchema } from '../schemas.js';
 import { ACTIVITY_LABELS, DAS_2026_CENTS, SIMPLES_CEILING_CENTS_2026 } from '../constants.js';
 import { clearSessionCookies, errorBody, isAuthed, parseBody, setSessionCookies, type AppContext } from '../http-helpers.js';
+import { isProductionEnv } from '../config.js';
 
 export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext): void {
   const { config, store } = ctx;
@@ -30,7 +31,7 @@ export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext): void 
     }
     const leaked = await checkPasswordLeaked(password);
     if (!leaked.checked) request.log.warn('checagem HIBP indisponível no cadastro');
-    if (!leaked.checked && config.nodeEnv === 'production') {
+    if (!leaked.checked && isProductionEnv(config.nodeEnv)) {
       void reply.status(503).send(errorBody('PASSWORD_CHECK_UNAVAILABLE', 'Não foi possível verificar a senha agora. Tente de novo em instantes.'));
       return;
     }
@@ -91,7 +92,7 @@ export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext): void 
   );
 
   app.post('/v1/auth/demo-login', { config: { rateLimit: { max: 10, timeWindow: '15 minutes' } } }, async (request, reply) => {
-    if (!config.seedDemo || config.nodeEnv === 'production') {
+    if (!config.seedDemo || isProductionEnv(config.nodeEnv)) {
       void reply.status(404).send(errorBody('NOT_FOUND', 'Recurso não encontrado.'));
       return;
     }
@@ -145,7 +146,7 @@ export function registerAuthRoutes(app: FastifyInstance, ctx: AppContext): void 
     }
     const leaked = await checkPasswordLeaked(parsed.data.newPassword);
     if (!leaked.checked) request.log.warn('checagem HIBP indisponível na troca de senha');
-    if (!leaked.checked && config.nodeEnv === 'production') {
+    if (!leaked.checked && isProductionEnv(config.nodeEnv)) {
       void reply.status(503).send(errorBody('PASSWORD_CHECK_UNAVAILABLE', 'Não foi possível verificar a senha agora. Tente de novo em instantes.'));
       return;
     }

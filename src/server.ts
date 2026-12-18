@@ -46,6 +46,7 @@ import {
   type AppContext,
 } from './http-helpers.js';
 import { registerAuthRoutes } from './routes/auth.js';
+import { isProductionEnv } from './config.js';
 import { registerProfileTransactionRoutes } from './routes/profile-transactions.js';
 import { registerFinanceRoutes } from './routes/finance.js';
 
@@ -156,7 +157,7 @@ export function buildApp(ctx: AppContext, opts: { logger?: boolean } = {}): Fast
   app.get('/health', async () => ({ status: 'ok', version: '1.0.0', db: store.kind }));
 
   app.get('/v1/demo-available', async () => ({
-    available: config.seedDemo && config.nodeEnv !== 'production',
+    available: config.seedDemo && !isProductionEnv(config.nodeEnv),
   }));
 
 

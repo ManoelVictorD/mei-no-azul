@@ -4,7 +4,7 @@
  */
 import type { FastifyReply, FastifyRequest } from 'fastify';
 import { z } from 'zod';
-import type { AppConfig } from './config.js';
+import { isProductionEnv, type AppConfig } from './config.js';
 import type { Store } from './store.js';
 import { CSRF_COOKIE, SESSION_COOKIE, SESSION_TTL_MS } from './auth.js';
 import { DAS_DUE_DAY } from './constants.js';
@@ -73,7 +73,7 @@ export function parseParams(schema: z.ZodType<{ id: string }>, params: unknown):
 }
 
 export function setSessionCookies(reply: FastifyReply, config: AppConfig, token: string, csrf: string): void {
-  const secure = config.nodeEnv === 'production';
+  const secure = isProductionEnv(config.nodeEnv);
   reply.setCookie(SESSION_COOKIE, token, {
     httpOnly: true,
     secure,
@@ -91,7 +91,7 @@ export function setSessionCookies(reply: FastifyReply, config: AppConfig, token:
 }
 
 export function clearSessionCookies(reply: FastifyReply, config: AppConfig): void {
-  const secure = config.nodeEnv === 'production';
+  const secure = isProductionEnv(config.nodeEnv);
   reply.clearCookie(SESSION_COOKIE, { httpOnly: true, secure, sameSite: 'lax', path: '/' });
   reply.clearCookie(CSRF_COOKIE, { secure, sameSite: 'lax', path: '/' });
 }

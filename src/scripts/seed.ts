@@ -16,7 +16,7 @@
 
 import 'dotenv/config';
 import { randomUUID, randomBytes } from 'node:crypto';
-import { loadConfig } from '../config.js';
+import { isProductionEnv, loadConfig } from '../config.js';
 import { SqliteStore } from '../store-sqlite.js';
 import { PostgresStore } from '../store-pg.js';
 import { hashPassword } from '../auth.js';
@@ -28,7 +28,7 @@ function money(reais: number): number {
 
 async function main(): Promise<void> {
   const config = loadConfig();
-  if (config.nodeEnv === 'production') {
+  if (isProductionEnv(config.nodeEnv)) {
     throw new Error('Seed bloqueado em produção.');
   }
   if (!config.seedDemo) {

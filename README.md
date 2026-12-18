@@ -89,6 +89,7 @@ npm run lint && npm run typecheck
 - Headers de segurança via Helmet (CSP restritiva sem `unsafe-inline`, HSTS em produção, `nosniff`, `frame-ancestors 'none'`).
 - CI bloqueante: **Gitleaks** (histórico completo), **npm audit** (HIGH/CRITICAL), **Semgrep** (SAST, ERROR bloqueia, SARIF no code scanning), **Trivy** na imagem Docker, **dependency review** em PRs. Actions fixadas por **SHA**.
 - Sem segredo no código: credenciais só por variável de ambiente (ver `.env.example`).
+- `NODE_ENV` é allowlist fail-closed (apelidos de produção como `prod`/`prd` contam como produção para cookie `Secure`, checagem de senha vazada e bloqueio do seed demo; valor desconhecido não sobe, sem `NODE_ENV` o padrão é produção e `npm run dev` fixa `development`).
 
 Detalhes: `SECURITY.md` (como reportar vulnerabilidade) e `THREAT-MODEL.md` (modelo de ameaças, checklist da baseline e teste adversário). O teste adversário executado antes desta v1 está em `docs/teste-adversario.md`.
 - **Canary token (A49):** tripwire de detecção — https://canarytokens.com/feedback/tags/qa81rur9aye5xtam0tdu5kc62/post.jsp — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor.

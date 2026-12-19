@@ -83,6 +83,10 @@ export async function checkPasswordLeaked(password: string): Promise<HibpCheck> 
   }
   if (isCommonPassword(password)) return { leaked: true, checked: true };
   try {
+    // SHA-1 aqui é exigido pelo protocolo da API de range do HIBP
+    // (k-anonimato): só os 5 primeiros caracteres hex saem do servidor e o
+    // hash nunca é armazenado. Não é hash de armazenamento de senha.
+    // codeql[js/insufficient-password-hash]: SHA-1 exigido pelo protocolo HIBP; não é armazenamento de senha.
     const sha1 = createHash('sha1').update(password).digest('hex').toUpperCase();
     const prefix = sha1.slice(0, 5);
     const suffix = sha1.slice(5);

@@ -54,3 +54,5 @@ Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 202
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
 AUD PASSA — Onda G5, 2026-12-19.
+
+Adendo Onda G5 (mesma passada): a primeira análise CodeQL JavaScript/TypeScript abriu os alertas #18 a #21. Corrigidos sem enfraquecer gate: #20/#21 `js/sql-injection` com query 100% estática e parâmetros anuláveis (sem interpolação); #19 `js/clear-text-logging` com seed exigindo `DEMO_PASSWORD` e nunca exibindo senha; #18 `js/insufficient-password-hash` é o SHA-1 exigido pelo protocolo HIBP (k-anonimato, nunca armazenado), registrado com comentário codeql justificado como no padrão da família. AUD-06/AUD-09 PASSA nesta ocorrência.

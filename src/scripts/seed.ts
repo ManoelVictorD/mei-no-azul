@@ -9,13 +9,13 @@
  * Uso:
  *   SEED_DEMO=true DEMO_EMAIL=demo@mei-no-azul.local DEMO_PASSWORD='<senha-forte>' npm run seed
  *
- * A senha da demo NUNCA vai para o repositório: vem de variável de ambiente.
- * Se DEMO_PASSWORD não for informada, o script gera uma aleatória e a
- * imprime no console (anote — ela não fica salva em lugar nenhum).
+ * A senha da demo NUNCA vai para o repositório nem para o log: vem de
+ * DEMO_PASSWORD (obrigatória — sem ela o seed recusa, em vez de gerar e
+ * imprimir senha em texto claro no console).
  */
 
 import 'dotenv/config';
-import { randomUUID, randomBytes } from 'node:crypto';
+import { randomUUID } from 'node:crypto';
 import { isProductionEnv, loadConfig } from '../config.js';
 import { SqliteStore } from '../store-sqlite.js';
 import { PostgresStore } from '../store-pg.js';
@@ -34,7 +34,10 @@ async function main(): Promise<void> {
   if (!config.seedDemo) {
     throw new Error('Defina SEED_DEMO=true para rodar o seed de demonstração.');
   }
-  const demoPassword = config.demoPassword || randomBytes(12).toString('base64').replace(/[^A-Za-z0-9]/g, '').slice(0, 16);
+  if (!config.demoPassword) {
+    throw new Error('Defina DEMO_PASSWORD para rodar o seed (senha nunca é gerada nem impressa).');
+  }
+  const demoPassword = config.demoPassword;
   const store = config.databaseUrl ? new PostgresStore(config.databaseUrl) : new SqliteStore(config.sqlitePath);
   await store.init();
 
@@ -166,7 +169,7 @@ async function main(): Promise<void> {
     }
   }
 
-  console.log(`Seed concluído. Login demo: ${config.demoEmail} / ${config.demoPassword ? '(senha definida por DEMO_PASSWORD)' : demoPassword}`);
+  console.log(`Seed concluído. Login demo: ${config.demoEmail} (senha definida por DEMO_PASSWORD, nunca exibida)`);
   await store.close();
 }
 

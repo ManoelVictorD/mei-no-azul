@@ -232,44 +232,34 @@ export class SqliteStore implements Store {
   }
 
   async listTransactions(userId: string, filter: { year?: number; month?: number; kind?: string; limit?: number; offset?: number }): Promise<TransactionRow[]> {
-    const where: string[] = ['user_id = ?'];
-    const params: Array<string | number> = [userId];
-    if (filter.year !== undefined) {
-      where.push("substr(occurred_on, 1, 4) = ?");
-      params.push(String(filter.year));
-    }
-    if (filter.month !== undefined) {
-      where.push("substr(occurred_on, 6, 2) = ?");
-      params.push(String(filter.month).padStart(2, '0'));
-    }
-    if (filter.kind) {
-      where.push('kind = ?');
-      params.push(filter.kind);
-    }
+    // Query 100% estatica (Onda G5, CodeQL js/sql-injection): filtro
+    // ausente vira parametro NULL, nunca interpolacao de string no SQL.
     const limit = Math.min(filter.limit ?? 200, 500);
     const offset = filter.offset ?? 0;
     return this.all<TransactionRow>(
-      `SELECT * FROM transactions WHERE ${where.join(' AND ')} ORDER BY occurred_on DESC, created_at DESC LIMIT ? OFFSET ?`,
-      ...params, limit, offset,
+      'SELECT * FROM transactions WHERE user_id = ? AND (? IS NULL OR substr(occurred_on, 1, 4) = ?) AND (? IS NULL OR substr(occurred_on, 6, 2) = ?) AND (? IS NULL OR kind = ?) ORDER BY occurred_on DESC, created_at DESC LIMIT ? OFFSET ?',
+      userId,
+      filter.year === undefined ? null : String(filter.year),
+      filter.year === undefined ? null : String(filter.year),
+      filter.month === undefined ? null : String(filter.month).padStart(2, '0'),
+      filter.month === undefined ? null : String(filter.month).padStart(2, '0'),
+      filter.kind ?? null,
+      filter.kind ?? null,
+      limit, offset,
     );
   }
 
   async countTransactions(userId: string, filter: { year?: number; month?: number; kind?: string }): Promise<number> {
-    const where: string[] = ['user_id = ?'];
-    const params: Array<string | number> = [userId];
-    if (filter.year !== undefined) {
-      where.push("substr(occurred_on, 1, 4) = ?");
-      params.push(String(filter.year));
-    }
-    if (filter.month !== undefined) {
-      where.push("substr(occurred_on, 6, 2) = ?");
-      params.push(String(filter.month).padStart(2, '0'));
-    }
-    if (filter.kind) {
-      where.push('kind = ?');
-      params.push(filter.kind);
-    }
-    const row = this.row<{ n: number }>(`SELECT COUNT(*) AS n FROM transactions WHERE ${where.join(' AND ')}`, ...params);
+    const row = this.row<{ n: number }>(
+      'SELECT COUNT(*) AS n FROM transactions WHERE user_id = ? AND (? IS NULL OR substr(occurred_on, 1, 4) = ?) AND (? IS NULL OR substr(occurred_on, 6, 2) = ?) AND (? IS NULL OR kind = ?)',
+      userId,
+      filter.year === undefined ? null : String(filter.year),
+      filter.year === undefined ? null : String(filter.year),
+      filter.month === undefined ? null : String(filter.month).padStart(2, '0'),
+      filter.month === undefined ? null : String(filter.month).padStart(2, '0'),
+      filter.kind ?? null,
+      filter.kind ?? null,
+    );
     return row?.n ?? 0;
   }
 

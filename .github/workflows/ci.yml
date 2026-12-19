@@ -28,6 +28,8 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci --ignore-scripts
+      - name: Rebuild nativo explicito (better-sqlite3)
+        run: npm rebuild better-sqlite3
       - name: Lint
         run: npm run lint
       - name: Typecheck
@@ -77,6 +79,8 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci --ignore-scripts
+      - name: Rebuild nativo explicito (better-sqlite3)
+        run: npm rebuild better-sqlite3
       - name: Testes da API contra Postgres real
         env:
           SKIP_HIBP_CHECK: 'true'
@@ -227,6 +231,8 @@ jobs:
           cache: npm
       - name: Instalar dependências
         run: npm ci --ignore-scripts
+      - name: Rebuild nativo explicito (better-sqlite3)
+        run: npm rebuild better-sqlite3
       - name: Build do front-end
         run: npm run build:web
       - name: Confirmar Chrome do runner

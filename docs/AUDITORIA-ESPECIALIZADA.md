@@ -56,3 +56,20 @@ Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 202
 AUD PASSA — Onda G5, 2026-12-19.
 
 Adendo Onda G5 (mesma passada): a primeira análise CodeQL JavaScript/TypeScript abriu os alertas #18 a #21. Corrigidos sem enfraquecer gate: #20/#21 `js/sql-injection` com query 100% estática e parâmetros anuláveis (sem interpolação); #19 `js/clear-text-logging` com seed exigindo `DEMO_PASSWORD` e nunca exibindo senha; #18 `js/insufficient-password-hash` é o SHA-1 exigido pelo protocolo HIBP (k-anonimato, nunca armazenado), registrado com comentário codeql justificado como no padrão da família. AUD-06/AUD-09 PASSA nesta ocorrência.
+
+## Frente C da auditoria quintupla (19/12/2026): AUD-06 e AUD-09 refeitos
+
+HEAD base auditado: `b027d110c04334c26af57507be5f0f1441a16b3b`. Metodo
+desta passada: leitura de `src/auth.ts`, `src/server.ts` e das rotas,
+grep de superficies em `src/` e `web/src/` (innerHTML e
+dangerouslySetInnerHTML: zero ocorrencias; unico fetch de saida e o range
+do HIBP), conferencia da suite de API e tentativa de refutacao dos
+vereditos anteriores. O alerta CodeQL de hash de senha e o SHA-1 exigido
+pelo protocolo de k-anonimato do HIBP: so o prefixo de 5 caracteres sai
+do servidor, o hash nunca e armazenado e o armazenamento real e
+argon2id, provado por teste de regressao nomeado nesta passada.
+
+| Auditor | Veredito | Evidencia |
+|---|---|---|
+| AUD-06 Back-end/seguranca | PASSA | evidencia: contratos HTTP testados em src/__tests__/api.test.ts com status e erro, validacao no servidor com 422 e limite de 1 MB, autorizacao por recurso com usuario B sem acesso ao dado de A, mutacao sem CSRF recusada com 403, XSS armazenado como texto, SSRF sem superficie de URL do usuario e unico fetch fixo para o HIBP, frescor fiscal conferido na suite de elevacao |
+| AUD-09 Cetico | PASSA | evidencia: re-auditoria do zero conferiu auth, servidor, rotas e suite sem herdar veredito, tentou refutar pelo alerta de hash e pelo grep de innerHTML, e o fluxo provado e argon2id no armazenamento com SHA-1 so no protocolo HIBP; regressao nomeada verde e nenhuma refutacao prosperou neste HEAD base |

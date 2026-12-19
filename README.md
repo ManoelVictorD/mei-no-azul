@@ -2,6 +2,10 @@
 
 > **A dor:** o MEI não vê a própria saúde financeira e fiscal num lugar só — DAS, dívidas, Simples, faturamento e caixa estão espalhados. São **11 milhões+ de MEIs** no Brasil; **3,62 milhões com dívida ativa somando R$ 12,57 bilhões** (análise de mercado, 07/12/2026). Hoje ele usa Portal do Simples, extrato do banco, planilha — ou nada. O MEI no Azul existe para ele **enxergar o rombo antes dele virar exclusão do Simples ou dívida ativa**.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual/baseline.png)
+
 ## O que é
 
 Painel de saúde do MEI com semáforo por área, alertas e evolução mês a mês:

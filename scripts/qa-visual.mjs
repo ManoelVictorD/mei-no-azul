@@ -122,7 +122,8 @@ try {
   browser = await chromium.launch({ executablePath: findChrome(), args: ['--no-sandbox'] });
 
   async function newQaPage(viewport, state) {
-    const page = await browser.newPage({ viewport, reducedMotion: 'reduce' });
+    const ctx = await browser.newContext({ viewport, reducedMotion: 'reduce', bypassCSP: true });
+    const page = await ctx.newPage();
     const consoleMessages = [];
     page.on('console', (msg) => consoleMessages.push(`${msg.type()}: ${msg.text()}`));
     page.on('pageerror', (err) => consoleMessages.push(`pageerror: ${err.message}`));

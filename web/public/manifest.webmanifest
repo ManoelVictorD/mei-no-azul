@@ -26,5 +26,55 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "shortcuts": [
+    {
+      "name": "Lançamentos do caixa",
+      "short_name": "Lançamentos",
+      "description": "Registrar entradas e saídas do MEI",
+      "url": "./#/lancamentos",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "DAS e dívidas",
+      "short_name": "DAS",
+      "description": "Ver guias do DAS e dívidas abertas",
+      "url": "./#/das",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Checklist do mês",
+      "short_name": "Checklist",
+      "description": "Conferir as obrigações do mês",
+      "url": "./#/checklist",
+      "icons": [
+        {
+          "src": "icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshots/desktop.jpg",
+      "sizes": "1280x800",
+      "type": "image/jpeg",
+      "form_factor": "wide",
+      "label": "Tela principal no computador"
+    }
   ]
 }

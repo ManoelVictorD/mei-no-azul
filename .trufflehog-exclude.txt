@@ -1,0 +1,13 @@
+# Exclusão cirúrgica do TruffleHog (baseline A42/v2.23) — 21/12/2026.
+# O scan agendado de histórico completo achou 1 URI placeholder com
+# userinfo de desenvolvimento (verified=0, unverified=1 no run
+# 50789115393): docker-compose.yml linha 8 nas versões dos commits
+# 66097a9/b7e6058, host interno do compose (db:5432), literal removido
+# do HEAD em 3a423c9 (hoje só interpolação de ambiente, sem senha
+# embutida). Não é segredo real; reescrever o histórico público é
+# decisão nomeada do Manoel, nunca enfraquecer o detector.
+# Só este arquivo sai do TruffleHog; o Gitleaks segue cobrindo o
+# repositório inteiro (histórico completo, sem allowlist), e o HEAD
+# não tem mais o literal (regressão
+# src/__tests__/sem-uri-userinfo-literal.test.ts).
+docker-compose\.yml

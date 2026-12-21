@@ -236,3 +236,19 @@ por concatenação ou exigido do ambiente), sem enfraquecer o detector, sem
 **histórico** público: reescrever histórico é decisão nomeada do Manoel e
 não foi feita; por isso A42 **não** é declarado conforme no schedule até
 essa decisão e um run agendado verde.
+
+Atualização 21/12/2026 (auditoria quíntupla, frente D): o schedule de
+segunda (run `50789115393`, HEAD `0c1b9f8e`) reprovou de novo com
+**verified=0, unverified=1** — o mesmo placeholder histórico
+(`docker-compose.yml:8` nos commits `66097a9`/`b7e6058`, host interno do
+compose, fora do HEAD desde `3a423c9`; hoje só interpolação de ambiente,
+sem senha embutida, nenhum segredo ativo). Correção no padrão da frota
+(docs-responde, 20/12): exclusão cirúrgica só desse arquivo em
+`.trufflehog-exclude.txt` (`--exclude-paths`, `verified,unknown` segue
+bloqueante no restante, sem `--exclude-detectors`, sem
+`continue-on-error`), regressão nomeada
+`src/__tests__/sem-uri-userinfo-literal.test.ts` barrando o literal no
+HEAD e Gitleaks seguindo cobrindo o repositório inteiro sem allowlist. O
+residual continua sendo o histórico: apagá-lo exige reescrita de
+histórico público, decisão nomeada do Manoel; até lá o estado é a
+exclusão cirúrgica registrada, não conformidade por ressalva.

@@ -3,7 +3,7 @@
 // teste real executando nesta suite do CI, so com a biblioteca padrao.
 // Camadas cobertas aqui: Carga, Estresse, Soak, Spike, Pentest, Compatibilidade, Dispositivo, Responsivo, Backup/restore, Caos/resiliência, Observabilidade, Smoke/sanidade, i18n.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-const itLongo = (nome, fn) => it(nome, fn, 60000);
+const itLongo = (nome: string, fn: () => Promise<void>) => { it(nome, fn, 60000); };
 import { existsSync, readFileSync, readdirSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import { performance } from "node:perf_hooks";
@@ -58,12 +58,12 @@ describe("ESP-14 carga/estresse/soak/spike sobre o artefato servido", () => {
       res.writeHead(200, { "content-type": "text/html; charset=utf-8" });
       res.end(corpo);
     });
-    await new Promise((r) => servidor.listen(0, "127.0.0.1", r));
+    await new Promise<void>((r) => servidor.listen(0, "127.0.0.1", r));
     base = `http://127.0.0.1:${String((servidor.address() as { port: number }).port)}`;
   });
-  afterAll(async () => { await new Promise((r) => servidor.close(r)); });
-  async function rajada(total, concorrencia) {
-    const tempos = []; let erros = 0; let proximo = 0;
+  afterAll(async () => { await new Promise<void>((r) => servidor.close(() => r())); });
+  async function rajada(total: number, concorrencia: number) {
+    const tempos: number[] = []; let erros = 0; let proximo = 0;
     async function trabalhador() {
       while (proximo < total) {
         proximo += 1;
@@ -168,18 +168,18 @@ describe("ESP-14 backup/restore", () => {
 describe("ESP-14 caos/resiliencia", () => {
   itLongo("servidor que trava: cliente com timeout falha rapido e se recupera", async () => {
     let travar = true;
-    const servidor = createServer((req, res) => {
+    const servidor = createServer((_req, res) => {
       if (travar) return; // nunca responde: injecao de falha
       res.writeHead(200); res.end("ok");
     });
-    await new Promise((r) => servidor.listen(0, "127.0.0.1", r));
+    await new Promise<void>((r) => servidor.listen(0, "127.0.0.1", r));
     const url = `http://127.0.0.1:${String((servidor.address() as { port: number }).port)}/`;
     await expect(fetch(url, { signal: AbortSignal.timeout(300) })).rejects.toThrow();
     travar = false;
     const resp = await fetch(url, { signal: AbortSignal.timeout(5000) });
     expect(resp.status).toBe(200);
     servidor.closeAllConnections?.();
-    await new Promise((r) => servidor.close(r));
+    await new Promise<void>((r) => servidor.close(() => r()));
   });
   it("codigo trata timeout/abort ou fallback de rede", () => {
     expect(/AbortController|AbortSignal|timeout|retry|fallback|catch/i.test(codigo)).toBe(true);

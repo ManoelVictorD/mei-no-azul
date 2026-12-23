@@ -52,3 +52,6 @@ Correção das classes `wf-codeql-linguagens` da auditoria intermediária de 202
 | AUD-09 Cético | PASSA | Diff conferido arquivo a arquivo contra o HEAD sincronizado; nenhum gate enfraquecido; CI@HEAD e alertas relidos ao vivo após o push |
 
 AUD PASSA — Onda G5, 2026-12-19.
+
+
+- Operação e incidente (ESP-20): procedimento em `docs/RUNBOOK.md`, com sintomas, diagnóstico, mitigação, rollback e taxa de queima do orçamento de erro.

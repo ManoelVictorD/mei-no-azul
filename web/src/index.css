@@ -61,3 +61,35 @@ h1, h2, h3, .font-display {
 .arco-nota {
   transition: stroke-dashoffset 1.1s cubic-bezier(0.22, 1, 0.36, 1);
 }
+
+/* Cores forcadas (ESP-16, 2026-12-23): a agulha e o arco do medidor de saude e os controles nao dependem so do azul e do verde.
+   A paleta autoral sai e entram cores do sistema; estado e foco
+   nunca dependem so de cor ou sombra, e o ajuste de cor forcada
+   nunca e desligado. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  a { color: LinkText; text-decoration: underline; }
+  button, [role="button"] { background: ButtonFace; color: ButtonText;
+    border: 1px solid ButtonText; box-shadow: none; }
+  button:disabled, [aria-disabled="true"] { color: GrayText;
+    border-color: GrayText; }
+  input, select, textarea { background: Field; color: FieldText;
+    border: 1px solid ButtonText; }
+  input[type="checkbox"], input[type="radio"], input[type="range"] {
+    accent-color: Highlight; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  [aria-selected="true"], [aria-pressed="true"], [aria-current] {
+    outline: 2px solid Highlight; outline-offset: 1px; }
+  .skip-link { background: Canvas; color: LinkText;
+    border: 2px solid Highlight; }
+  ::selection { background: Highlight; color: HighlightText; }
+  mark { background: Highlight; color: HighlightText; }
+  .aguilha { stroke: Highlight; }
+  .arco-nota { stroke: CanvasText; }
+  svg text { fill: CanvasText; }
+  header, footer { background: Canvas; color: CanvasText;
+    border-color: CanvasText; }
+  [aria-selected="true"], [aria-pressed="true"] {
+    background: Highlight; color: HighlightText; }
+  table, th, td { border-color: CanvasText; }
+}

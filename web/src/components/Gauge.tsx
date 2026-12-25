@@ -119,7 +119,7 @@ export function HealthGauge({ nota, status }: { nota: number | null; status: 've
           );
         })}
         <text x={cx} y={cy - 34} textAnchor="middle" fontSize={46} fontWeight={800} fill="#1e3a8a" fontFamily="Plus Jakarta Sans, sans-serif">
-          {nota === null ? '—' : display}
+          {nota === null ? '-' : display}
         </text>
         <text x={cx} y={cy - 12} textAnchor="middle" fontSize={12} fontWeight={600} fill="#64748b">
           de 100

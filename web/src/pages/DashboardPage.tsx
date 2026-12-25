@@ -104,7 +104,7 @@ export function DashboardPage({ me, onNeedProfile }: { me: Me; onNeedProfile: ()
       <div className="flex flex-wrap items-end justify-between gap-3 anim-subir">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-blue-900 sm:text-3xl">
-            Painel de saúde — {data.profile.business_name}
+            Painel de saúde: {data.profile.business_name}
           </h2>
           <p className="mt-1 text-sm text-slate-600">
             {monthName[0]?.toUpperCase()}{monthName.slice(1)} · faturamento no ano: <strong className="text-blue-900">{brl(health.resumo.faturamentoAnoCents)}</strong> de {brl(health.resumo.tetoCents)} do teto
@@ -142,7 +142,7 @@ export function DashboardPage({ me, onNeedProfile }: { me: Me; onNeedProfile: ()
 
       {criticos.length > 0 && (
         <div role="alert" className="anim-subir rounded-3xl border border-red-200 bg-red-50 p-4 shadow-sm">
-          <p className="text-sm font-extrabold text-red-800">🚨 {criticos.length} alerta(s) crítico(s) — resolva primeiro:</p>
+          <p className="text-sm font-extrabold text-red-800">🚨 {criticos.length} alerta(s) crítico(s), resolva primeiro:</p>
           <ul className="mt-2 space-y-1">
             {criticos.map((a) => (
               <li key={a.kind} className="text-sm text-red-700"><strong>{a.titulo}:</strong> {a.mensagem}</li>
@@ -156,7 +156,7 @@ export function DashboardPage({ me, onNeedProfile }: { me: Me; onNeedProfile: ()
           <h3 className="text-center text-sm font-bold uppercase tracking-widest text-slate-500">Saúde geral do MEI</h3>
           <HealthGauge nota={health.notaGeral} status={health.statusGeral} />
           <p className="mt-2 text-center text-xs leading-relaxed text-slate-500">
-            A nota é a média das quatro áreas. Sem dados em uma área, ela não entra na média — o painel nunca inventa saúde.
+            A nota é a média das quatro áreas. Sem dados em uma área, ela não entra na média, o painel nunca inventa saúde.
           </p>
         </section>
 
@@ -194,7 +194,7 @@ export function DashboardPage({ me, onNeedProfile }: { me: Me; onNeedProfile: ()
 
       <section className="anim-subir-3 rounded-3xl border border-blue-100 bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="text-base font-extrabold text-blue-900">Evolução mês a mês — {year}</h3>
+          <h3 className="text-base font-extrabold text-blue-900">Evolução mês a mês: {year}</h3>
           <p className="text-xs text-slate-500">
             Faturamento acumulado: <strong className="text-blue-900">{brl(health.resumo.faturamentoAnoCents)}</strong> · margem até o teto: <strong className="text-emerald-700">{brl(health.resumo.margemTetoCents)}</strong>
           </p>

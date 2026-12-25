@@ -129,7 +129,7 @@ export function DasDebtsPage() {
       <div>
         <h2 className="text-2xl font-extrabold tracking-tight text-blue-900 sm:text-3xl">DAS e dívidas</h2>
         <p className="mt-1 text-sm text-slate-600">
-          O DAS vence todo dia 20, referente ao mês anterior. Os valores aqui são os que você informou no perfil — confira sempre a guia no Portal do Simples Nacional antes de pagar.
+          O DAS vence todo dia 20, referente ao mês anterior. Os valores aqui são os que você informou no perfil, confira sempre a guia no Portal do Simples Nacional antes de pagar.
         </p>
       </div>
 
@@ -140,7 +140,7 @@ export function DasDebtsPage() {
       <section className="rounded-3xl border border-blue-100 bg-white p-5 shadow-sm">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="font-extrabold text-blue-900">DAS — {year}</h3>
+            <h3 className="font-extrabold text-blue-900">DAS: {year}</h3>
             <p className="text-sm text-slate-600">{pagas} paga(s) · {atrasadas} em atraso · {das.length - pagas - atrasadas} pendente(s)</p>
           </div>
           <button
@@ -154,7 +154,7 @@ export function DasDebtsPage() {
         </div>
 
         {!loading && das.length === 0 ? (
-          <EmptyState message="Nenhuma guia gerada ainda. Clique em “Gerar as 12 guias do ano” — o valor vem do seu perfil (atividade e DAS informado)." />
+          <EmptyState message="Nenhuma guia gerada ainda. Clique em “Gerar as 12 guias do ano”, o valor vem do seu perfil (atividade e DAS informado)." />
         ) : das.length === 0 ? null : (
           <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {das.map((d) => (
@@ -233,7 +233,7 @@ export function DasDebtsPage() {
             <p className="text-sm font-bold text-slate-700">Em aberto: <span className={totalAberto > 0 ? 'text-red-600' : 'text-emerald-600'}>{brl(totalAberto)}</span></p>
           </div>
           {!loading && debts.length === 0 ? (
-            <EmptyState message="Nenhuma dívida registrada. Se tiver débito no Simples Nacional, registre aqui para o painel acompanhar — e confira o valor exato no Portal do Simples / e-CAC." />
+            <EmptyState message="Nenhuma dívida registrada. Se tiver débito no Simples Nacional, registre aqui para o painel acompanhar, e confira o valor exato no Portal do Simples / e-CAC." />
           ) : debts.length === 0 ? null : (
             <ul className="mt-4 space-y-2">
               {debts.map((d) => (

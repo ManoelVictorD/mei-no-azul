@@ -67,7 +67,7 @@ function Layout({ me, onLogout, children }: { me: Me; onLogout: () => void; chil
       <footer className="mx-auto max-w-6xl px-4 pb-8 pt-2">
         <div className="rounded-3xl border border-blue-100 bg-white/70 px-5 py-4 text-xs leading-relaxed text-slate-500">
           <p>
-            <strong className="text-blue-900">MEI no Azul</strong> — a saúde financeira e fiscal do MEI em um lugar só.
+            <strong className="text-blue-900">MEI no Azul</strong>, a saúde financeira e fiscal do MEI em um lugar só.
             O app trabalha com os dados que você informa ou importa e <strong>não consulta os portais do governo</strong> (que exigem login gov.br).
             Confira sempre os valores e vencimentos no Portal do Simples Nacional e, em caso de dúvida, fale com o seu contador.
             Valores do DAS 2026: comércio/indústria R$ 82,05 · serviços R$ 86,05 · comércio e serviços R$ 87,05 · teto anual R$ 81.000,00.

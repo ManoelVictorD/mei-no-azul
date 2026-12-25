@@ -42,7 +42,7 @@ export function ChecklistPage() {
       <div>
         <h2 className="text-2xl font-extrabold tracking-tight text-blue-900 sm:text-3xl">Checklist de regularização</h2>
         <p className="mt-1 text-sm text-slate-600">
-          O passo a passo para deixar o MEI regular — do DAS do mês à declaração anual. Marque o que já fez; o progresso fica salvo na sua conta.
+          O passo a passo para deixar o MEI regular, do DAS do mês à declaração anual. Marque o que já fez; o progresso fica salvo na sua conta.
         </p>
       </div>
 
@@ -62,7 +62,7 @@ export function ChecklistPage() {
         </div>
         {percent === 100 && (
           <p className="mt-3 rounded-2xl bg-emerald-50 px-4 py-3 text-sm font-bold text-emerald-700">
-            🎉 Checklist completo! Seu MEI está com a casa em ordem — mantenha o ritmo mês a mês.
+            🎉 Checklist completo! Seu MEI está com a casa em ordem, mantenha o ritmo mês a mês.
           </p>
         )}
         <ul className="mt-5 space-y-2">
@@ -89,7 +89,7 @@ export function ChecklistPage() {
           ))}
         </ul>
         <p className="mt-5 text-xs leading-relaxed text-slate-500">
-          Lembrete: este checklist organiza o que fazer — ele não substitui a consulta ao Portal do Simples Nacional nem a orientação do seu contador. Em caso de dúvida sobre desenquadramento ou parcelamento, fale com o contador.
+          Lembrete: este checklist organiza o que fazer, ele não substitui a consulta ao Portal do Simples Nacional nem a orientação do seu contador. Em caso de dúvida sobre desenquadramento ou parcelamento, fale com o contador.
         </p>
       </section>
     </div>

@@ -119,7 +119,7 @@ export function TransactionsPage() {
     <div className="space-y-5">
       <div>
         <h2 className="text-2xl font-extrabold tracking-tight text-blue-900 sm:text-3xl">Lançamentos</h2>
-        <p className="mt-1 text-sm text-slate-600">Receitas e despesas do MEI — registre à mão ou importe o CSV do banco/extrato.</p>
+        <p className="mt-1 text-sm text-slate-600">Receitas e despesas do MEI, registre à mão ou importe o CSV do banco/extrato.</p>
       </div>
 
       <div className="grid gap-4 lg:grid-cols-5">
@@ -169,7 +169,7 @@ export function TransactionsPage() {
             {showImport && (
               <form onSubmit={importCsv} className="mt-3 space-y-3">
                 <p className="text-xs leading-relaxed text-slate-500">
-                  Cabeçalho esperado: <code className="rounded bg-blue-50 px-1 py-0.5">data;tipo;descricao;categoria;valor</code> — data em AAAA-MM-DD ou DD/MM/AAAA, tipo receita ou despesa, valor como 1.234,56. Linhas inválidas são listadas e não quebram o resto.
+                  Cabeçalho esperado: <code className="rounded bg-blue-50 px-1 py-0.5">data;tipo;descricao;categoria;valor</code>, data em AAAA-MM-DD ou DD/MM/AAAA, tipo receita ou despesa, valor como 1.234,56. Linhas inválidas são listadas e não quebram o resto.
                 </p>
                 <textarea
                   value={csvText}
@@ -232,7 +232,7 @@ export function TransactionsPage() {
           ) : error && items.length === 0 ? (
             <div className="mt-6"><ErrorState message={error} onRetry={() => { void load(); }} /></div>
           ) : items.length === 0 ? (
-            <EmptyState message="Nenhum lançamento neste filtro. Registre o primeiro ao lado — ou importe o CSV do seu banco." />
+            <EmptyState message="Nenhum lançamento neste filtro. Registre o primeiro ao lado, ou importe o CSV do seu banco." />
           ) : (
             <ul className="mt-4 space-y-2">
               {items.map((tx) => (

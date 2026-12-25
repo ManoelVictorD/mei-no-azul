@@ -57,7 +57,7 @@ export function LoginPage({ onLoggedIn }: { onLoggedIn: () => void }) {
           </div>
           <h1 className="text-4xl font-extrabold tracking-tight text-blue-900">MEI no Azul</h1>
           <p className="mt-2 text-sm text-slate-600">
-            A saúde financeira e fiscal do MEI em um lugar só: DAS, dívidas, teto do Simples e caixa — com alertas antes do problema virar exclusão ou dívida ativa.
+            A saúde financeira e fiscal do MEI em um lugar só: DAS, dívidas, teto do Simples e caixa, com alertas antes do problema virar exclusão ou dívida ativa.
           </p>
         </div>
 
@@ -155,7 +155,7 @@ export function LoginPage({ onLoggedIn }: { onLoggedIn: () => void }) {
         </div>
 
         <p className="mt-6 text-center text-xs leading-relaxed text-slate-600">
-          O MEI no Azul trabalha com os dados que você informa ou importa. Ele <strong>não consulta os portais do governo</strong> (que exigem login gov.br) — o valor é ver tudo junto, com alertas, antes do problema virar exclusão do Simples ou dívida ativa.
+          O MEI no Azul trabalha com os dados que você informa ou importa. Ele <strong>não consulta os portais do governo</strong> (que exigem login gov.br), o valor é ver tudo junto, com alertas, antes do problema virar exclusão do Simples ou dívida ativa.
         </p>
       </div>
     </div>

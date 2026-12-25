@@ -93,10 +93,10 @@ export function ProfilePage({ me, onSaved }: { me: Me; onSaved: () => void }) {
               <span className="text-sm font-semibold text-slate-700">Tipo de atividade</span>
               <select value={activityType} onChange={(e) => { setActivityType(e.target.value); const v = me.das2026[e.target.value]; if (v) setDasValue((v / 100).toFixed(2).replace('.', ',')); }} className="mt-1 w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm outline-none focus:border-blue-700">
                 {Object.entries(me.activityLabels).map(([value, label]) => (
-                  <option key={value} value={value}>{label} — {brl(me.das2026[value] ?? 0)}/mês</option>
+                  <option key={value} value={value}>{label}, {brl(me.das2026[value] ?? 0)}/mês</option>
                 ))}
               </select>
-              <span className="mt-1 block text-xs text-slate-500">Valores do DAS 2026 (salário mínimo R$ 1.621,00). Ao trocar a atividade, o valor do DAS é preenchido com o oficial — ajuste se o seu for diferente.</span>
+              <span className="mt-1 block text-xs text-slate-500">Valores do DAS 2026 (salário mínimo R$ 1.621,00). Ao trocar a atividade, o valor do DAS é preenchido com o oficial, ajuste se o seu for diferente.</span>
             </label>
             <div className="grid grid-cols-2 gap-3">
               <label className="block">
@@ -144,7 +144,7 @@ export function ProfilePage({ me, onSaved }: { me: Me; onSaved: () => void }) {
           <section className="rounded-3xl border border-blue-100 bg-blue-50 p-6">
             <h3 className="font-extrabold text-blue-900">Sobre os seus dados</h3>
             <p className="mt-2 text-sm leading-relaxed text-slate-600">
-              Seus dados ficam no seu servidor — nada é enviado para terceiros. Você pode pedir a exportação ou a exclusão dos seus dados a qualquer momento (LGPD): escreva para o responsável pelo projeto. O MEI no Azul não consulta os portais do governo; ele trabalha com o que você informa ou importa.
+              Seus dados ficam no seu servidor, nada é enviado para terceiros. Você pode pedir a exportação ou a exclusão dos seus dados a qualquer momento (LGPD): escreva para o responsável pelo projeto. O MEI no Azul não consulta os portais do governo; ele trabalha com o que você informa ou importa.
             </p>
           </section>
         </div>

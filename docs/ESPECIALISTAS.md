@@ -63,3 +63,24 @@ Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `15a499afc997bfb70a3
 ## ESP-01 Produto: passada de 29/12/2026
 
 Veredito ESP-01: PASSA nesta passada, amarrado ao HEAD base `db8c1ffe51c7696fda950693edcee97f9e59384e` relido no remoto antes da edição e ao commit filho direto desta passada, que contém este registro; o HEAD final publicado e o CI são conferidos no relatório do grupo A da passada de 29/12/2026 às 06:15. Aplicado em `docs/PRODUTO.md`, preservando tudo o que existia, as duas práticas que completam as nove do catálogo ESP-01 neste repo: teste de porta falsa com candidata específica do produto, ponto de entrada honesto, hipótese e limiar de decisão definidos antes da exposição, registro do resultado declarado como não executado até a janela rodar e retirada do artefato ao fim da janela; e sensibilidade de preço de Van Westendorp com conceito precificado e unidade de cobrança declarados antes da coleta, quatro perguntas abertas, respostas fora da ordem crescente contadas e tratadas por critério declarado, curvas acumuladas e faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal, com ponto de indiferença e ponto ótimo só como referência de percepção e decisão final cruzada com custo, margem e teste real de compra. Nenhum número, usuário, métrica, amostra ou preço inventado como fato; hipótese e estimativa registradas como tais. Vereditos existentes das demais disciplinas preservados sem alteração.
+
+## Painel do MEI, ESP-08 a ESP-14 em 29/12/2026
+
+HEAD base `afa377188572183bea79edd268b74dba5c533351`. Este é o repositório
+da lista com conta, banco e dado financeiro, então foi o que recebeu a
+cobrança mais pesada da passada, e respondeu com prova, não com texto.
+
+ESP-08 N/A: sem Electron ou aplicativo desktop, painel web com API.
+ESP-09 N/A: sem firmware ou dispositivo. ESP-10 PASSA: capacidade em
+`docs/SLO.md` com limites de autenticação, bloqueio por tentativas e
+geração do DAS idempotente, sem demanda inventada e sem Kubernetes para
+orçamento de pods. ESP-11 PASSA: oito gerações paralelas do DAS do mesmo
+ano não duplicam competência, e parâmetro duplicado na lista não troca o
+escopo da conta. ESP-12 PASSA no ponto mais sério: duas contas reais do
+mesmo papel, dívida da conta A invisível para a B na lista, edição e
+exclusão pela B devolvendo 404 e dívida intacta na A, mais verificação da
+release em `SECURITY.md`. ESP-13 PASSA com retenção por finalidade,
+eliminação incluindo backups e relatório de impacto da operação financeira
+em `PRIVACY.md`. ESP-14 PASSA com caso de uso da saúde, teto estourado e
+caixa negativo como erros prováveis dirigidos, em
+`src/__tests__/esp08-14-20261229.test.ts`.

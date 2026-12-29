@@ -38,3 +38,12 @@ Inclua: o que acontece, como reproduzir (passo a passo), o impacto que você ava
 3. **Prazo:** P0 em até 24 h; demais conforme a severidade.
 4. **Comunicar:** usuários afetados são avisados pelo e-mail cadastrado, quando houver dado afetado.
 5. **Registrar:** post-mortem curto no `THREAT-MODEL.md` (o que aconteceu, o que mudou).
+
+## Verificar a versão antes de confiar no painel (29/12/2026, SSDF PS.2)
+
+Release por tag SemVer com `sbom.spdx.json` atestado pelo workflow de
+release. Quem implanta uma instância confere:
+`gh attestation verify sbom.spdx.json --repo ManoelVictorD/mei-no-azul`.
+Sem atestação válida, não suba instância com dado financeiro de ninguém.
+Revisão do processo de assinatura a cada rotação, incluindo permissões do
+workflow e a ausência de segredo no artefato publicado.

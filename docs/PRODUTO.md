@@ -116,3 +116,32 @@ Objetivo: meses do MEI fechados com saúde vista num lugar só, DAS, dívidas, t
 | contador do MEI | recebe o mês fechado e o relatório pronto | relatório mensal exportável | o relatório responde sem pedir planilha de novo |
 | mantenedor | atualiza valor fiscal anual com fonte registrada | valores editáveis com fonte no código | a virada de ano é ajuste curto e conferido |
 | MEI endividado | segue o checklist de regularização na ordem | checklist passo a passo | o caso fictício fecha os passos sem travar |
+
+## ESP-01 Produto: teste de porta falsa e sensibilidade de preço de Van Westendorp (passada de 29/12/2026)
+
+Registro de produto sem número inventado: hipótese aparece como hipótese, sem exposição feita, sem amostra coletada e sem demanda, clique ou preço afirmado como fato. As duas práticas desta passada completam as nove do catálogo ESP-01 neste repo.
+
+### Teste de porta falsa
+
+Candidata ainda sem demanda provada: lembrete fora do painel antes do vencimento do DAS no dia 20 e ao se aproximar do teto do Simples, para quem só abre o aplicativo quando o problema já apareceu. Ponto de entrada real no painel de saúde, junto aos alertas de DAS vencendo, teto se aproximando e caixa negativo, sugerindo disponibilidade sem cobrar por algo inexistente. Fonte: Testing Business Ideas, seção 2.5 Fake Door.
+
+- Hipótese declarada antes da exposição: o MEI que viu o semáforo quer ser avisado fora do painel antes do vencimento e do estouro do teto, e não descobrir na exclusão do Simples ou na dívida ativa.
+- Limiar de decisão definido antes da exposição: construir só se, na janela registrada, os pedidos de aviso forem a maioria dos cliques e houver pedidos dos dois tipos de alerta, DAS e teto; expostos, cliques e pedidos anotados antes de decidir, sem dado fiscal digitado sair do aparelho para a porta.
+- Clique leva a aviso honesto de que ainda não existe, com pedido de aviso opcional, sem cobrança e sem coleta além do pedido.
+- Registro do resultado: hipótese, limiar, expostos, cliques e pedidos anotados nesta seção ao fim da janela; sem exposição feita até 29/12/2026, nenhum número é afirmado e a decisão fica pendente da janela.
+- Retirada do artefato: a porta sai do ar ao fim da janela do teste, construída ou não a candidata, sem manter promessa no lugar onde a necessidade aparece.
+
+### Sensibilidade de preço de Van Westendorp
+
+Decisão de preço ainda sem faixa provada. Conceito precificado declarado antes da coleta: versão do MEI no Azul com lembretes fora do painel e sincronização entre os aparelhos do próprio MEI, mantendo DAS, dívidas, teto e caixa num lugar só. Unidade de cobrança declarada: reais por mês, por MEI. Perfil e tamanho da amostra: MEI que hoje espalha DAS, extrato e planilha e só percebe o rombo quando ele vira exclusão ou dívida; amostra alvo declarada como estimativa de coleta: 40 respondentes desse perfil, sem amostra coletada até 29/12/2026. Fonte: CRAN, pacote pricesensitivitymeter, Van Westendorp Price Sensitivity Meter Analysis.
+
+Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
+1. Barato demais a ponto de duvidar da qualidade: abaixo de que valor mensal você duvidaria que vencimento do DAS, teto do Simples e alertas são conferidos com os valores do seu perfil?
+2. Barato: a partir de que valor a versão pareceria barata diante de enxergar o rombo antes da exclusão do Simples?
+3. Caro: a partir de que valor ela começaria a parecer cara para um MEI que hoje resolve no Portal do Simples e na planilha?
+4. Caro demais para considerar: acima de que valor você nem cogitaria pagar e voltaria a descobrir DAS atrasado e teto estourado só no susto?
+
+- Respostas fora da ordem crescente entre as quatro perguntas são contadas como inválidas, registradas com a contagem e excluídas das curvas por critério declarado antes da coleta, sem correção silenciosa do valor respondido.
+- Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
+- Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
+- Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.

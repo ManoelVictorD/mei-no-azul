@@ -22,3 +22,7 @@ pico exige medir demanda real da instância antes de prometer réplica, pois
 não há telemetria de uso coletada para adivinhar. Não há manifesto
 Kubernetes no repositório, buscado em 29/12/2026: PodDisruptionBudget é N/A
 por superfície inexistente até existir carga replicada.
+
+## Quando chamar uma pessoa (ESP-20, 2026-12-30)
+
+Chamar uma pessoa neste produto pede urgência, ação possível e impacto visível ao mesmo tempo. Urgência é DAS, vencimento, teto ou saldo sendo mostrado errado perto de data que gera multa, desenquadramento ou dívida ativa. Ação possível é quem atender poder corrigir o cálculo, bloquear a tela enganosa ou avisar os MEIs afetados antes do pagamento errado. Impacto visível é o usuário vendo número fiscal falso e decidindo pagar, não pagar ou faturar com base nele. Importação lenta, ícone de manifesto trocado e divergência de captura não chamam ninguém sozinhos; entram na fila registrada, porque não mudam a obrigação que o MEI enxerga.

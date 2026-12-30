@@ -12,6 +12,7 @@ createRoot(document.getElementById('root') as HTMLElement).render(
 // PWA (ESP-07): SW versionado, sem telemetria; API nunca cacheada.
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`).catch(() => {});
+    navigator.serviceWorker.register(`${import.meta.env.BASE_URL}sw.js`)
+      .catch(() => undefined); // sem service worker o app abre igual, só perde o uso offline
   });
 }

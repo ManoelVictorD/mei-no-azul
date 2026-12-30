@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
-import { HashRouter, Link, NavLink, Route, Routes, useNavigate } from 'react-router-dom';
+import { HashRouter, Link, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { api, type Me } from './lib/api';
 import { Background } from './components/Background';
 import { LoginPage } from './pages/LoginPage';
@@ -17,7 +17,19 @@ const NAV = [
   { to: '/perfil', label: 'Perfil', icon: '👤' },
 ];
 
+const TITULOS_POR_ROTA: Record<string, string> = {
+  '/': 'Painel: MEI no Azul, saúde do MEI em um lugar só',
+  '/lancamentos': 'Lançamentos: MEI no Azul',
+  '/das': 'DAS e dívidas: MEI no Azul',
+  '/checklist': 'Checklist: MEI no Azul',
+  '/perfil': 'Perfil: MEI no Azul',
+};
+
 function Layout({ me, onLogout, children }: { me: Me; onLogout: () => void; children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    document.title = TITULOS_POR_ROTA[pathname] ?? TITULOS_POR_ROTA['/'];
+  }, [pathname]);
   return (
     <div className="min-h-screen">
       <header className="sticky top-0 z-20 border-b border-blue-100 bg-white/85 backdrop-blur">
@@ -98,6 +110,10 @@ function Shell() {
   }, []);
 
   useEffect(() => { void refreshMe(); }, [refreshMe, profileVersion]);
+
+  useEffect(() => {
+    if (!loading && !me) document.title = 'Entrar: MEI no Azul, saúde do MEI em um lugar só';
+  }, [loading, me]);
 
   async function logout() {
     try {

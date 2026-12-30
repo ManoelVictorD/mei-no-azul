@@ -84,3 +84,9 @@ eliminação incluindo backups e relatório de impacto da operação financeira
 em `PRIVACY.md`. ESP-14 PASSA com caso de uso da saúde, teto estourado e
 caixa negativo como erros prováveis dirigidos, em
 `src/__tests__/esp08-14-20261229.test.ts`.
+
+## ESP-15 a ESP-21 (2026-12-30)
+
+Por disciplina: ESP-15 N/A, ESP-16 PASSA, ESP-17 PASSA, ESP-18 PASSA, ESP-19 PASSA, ESP-20 PASSA, ESP-21 N/A.
+
+O painel junta DAS, dívidas, teto e caixa do MEI; número fiscal errado aqui vira guia paga a menor, dívida esquecida ou teto estourado sem aviso. ESP-16 foi aplicado de verdade: cada rota do aplicativo, painel, lançamentos, DAS e dívidas, checklist e perfil, agora nomeia a aba do navegador, e a tela de entrada também ganhou título próprio, sem expor nome de pessoa na aba. ESP-15 é N/A nomeado com busca feita por `img`, `picture`, fundo raster e `new Image` nas telas: nenhuma imagem de conteúdo; os PNG são ícones de manifesto e baseline visual, fora do conteúdo. ESP-17 justificou no lugar a falha de registro do service worker, pois o aplicativo abre igual sem o uso offline, e declarou o arquivo ilegível do `check-links.py`. ESP-18 completou o `.env.example` existente com `HOST`, variáveis só de teste automatizado, ferramentas de QA e `CI`, sem valor real novo; `BASE_URL` e `PROD` são constantes de build do Vite, não variável para preencher, e o `.gitignore` já fechava `.env` com exceção do exemplo. ESP-19 já passava e foi relido: dependency review só em `pull_request`, bloqueio em severidade alta, SHA completo. ESP-21 é N/A nomeado após busca: sem treino, inferência, embedding ou modelo próprio; saúde fiscal é cálculo determinístico sobre lançamento informado.

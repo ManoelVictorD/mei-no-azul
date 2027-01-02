@@ -145,3 +145,45 @@ Quatro perguntas abertas, nesta ordem, sem valor sugerido na pergunta:
 - Leitura: curvas acumuladas das quatro respostas sobre a mesma escala de preço; faixa aceitável entre o ponto de barateza marginal e o ponto de encarecimento marginal; ponto de indiferença e ponto ótimo lidos só como referência de percepção, nunca como demanda provada.
 - Decisão final cruzada com custo de manter o conceito, margem necessária e teste real de compra antes de qualquer preço virar oferta; percepção de preço sozinha não autoriza cobrar.
 - Registro do resultado: conceito, unidade, perfil, tamanho da amostra, respostas inválidas, curvas, os quatro pontos e a decisão tomada anotados nesta seção quando a coleta rodar; sem coleta feita até 29/12/2026, nenhuma faixa é afirmada.
+
+## ESP-01 Produto: análise conjunta, MoSCoW, RICE, OKR e mapeamento de histórias (passada de 02/01/2027)
+
+### Análise conjunta de escolha
+
+Desenho de análise conjunta (conjoint analysis) deste produto, com atributos e níveis para a escolha do MEI que espalha DAS, extrato e planilha: visão entregue (só DAS do mês, DAS, dívidas e teto do Simples, DAS, dívidas, teto e caixa com alerta), lembrete (nenhum, dentro do painel, fora do painel no aparelho), aparelhos (um aparelho, sincronização entre os aparelhos do próprio MEI), preço por MEI e por mês (três faixas em reais, da gratuita local à sincronizada com lembrete externo). Tarefas com três pacotes completos e a opção de continuar na planilha e no extrato, que é a alternativa real de quem só percebe o rombo na exclusão. A utilidade parcial diz se alerta de teto vale mais que sincronização, e em que faixa o lembrete fora do painel sustenta preço. Nenhuma coleta feita até aqui: desenho registrado antes de perguntar preço solto. Fonte do método: Green e Srinivasan, Conjoint Analysis in Consumer Research. Nenhum número de preferência é afirmado antes da coleta: atributo, nível e tarefa ficam declarados para a utilidade parcial nascer da escolha, e não de opinião sobre item solto.
+
+### Priorização MoSCoW por prazo fixo
+
+Prazo fixo que manda nesta priorização: ano fiscal de 2027 com DAS mensal, teto do Simples vigiado mês a mês e valores fiscais editáveis revisados a cada janeiro. Fonte do método: Clegg e Barker, MoSCoW prioritisation do método DSDM. Com data que não anda, a pergunta deixa de ser o que é bom e passa a ser o que precisa existir quando o prazo chegar.
+
+Must have, sem o que o prazo chega e o produto falha: DAS, dívidas, teto e caixa num lugar só, com alerta antes de o rombo virar exclusão ou dívida, e valores fiscais editáveis no perfil.
+Should have, importante e esperado, mas o prazo não quebra sem ele: histórico dos meses fechados mostrando em que mês o caixa apertou e quanto faltava para o teto.
+Could have, entra se sobrar fôlego depois do Must e do Should provados: lembrete fora do painel e sincronização entre os aparelhos do próprio MEI, mantendo o dado com ele.
+Won't have neste ciclo, fora por decisão registrada e não por esquecimento: emissão de nota, contabilidade completa e crédito para cobrir DAS atrasado, porque enxergar a saúde fiscal não é virar contador nem banco.
+
+### Pontuação RICE
+
+Pontuação RICE das iniciativas reais deste produto, na fórmula Reach vezes Impact vezes Confidence dividido por Effort. Reach é alcance estimado por trimestre, Impact segue a escala de 0,25 a 3, Confidence é percentual de confiança na estimativa e Effort é semanas-pessoa. Todos os números são estimativa de planejamento declarada para ordenar o trabalho, nunca métrica de usuário coletada, porque nenhuma telemetria de uso existe hoje neste produto. Fonte do método: Intercom, RICE scoring model.
+
+| Iniciativa | Reach | Impact | Confidence | Effort | RICE | Leitura |
+|---|---|---|---|---|---|---|
+| lembrete do DAS fora do painel, no aparelho | 900 | 2 | 90% | 1 | 1620 | DAS esquecido vira dívida com multa por puro esquecimento de data |
+| alerta de aproximação do teto com projeção do mês | 800 | 3 | 80% | 2 | 960 | estourar o teto sem ver é o rombo que o MEI só descobre na exclusão |
+| fechamento do mês com caixa, DAS pago e distância do teto | 600 | 1 | 90% | 1 | 540 | mês fechado com número junto separa susto de tendência |
+| exportação do ano para levar ao contador | 500 | 1 | 80% | 2 | 200 | contador recebe o ano organizado em vez de extrato solto |
+| simulação de desenquadramento com o custo do mês seguinte | 450 | 2 | 60% | 3 | 180 | sair do MEI sem simular troca um problema conhecido por outro maior |
+
+Ordenação resultante: 1º lembrete do DAS fora do painel, no aparelho (1620); 2º alerta de aproximação do teto com projeção do mês (960); 3º fechamento do mês com caixa, DAS pago e distância do teto (540); 4º exportação do ano para levar ao contador (200); 5º simulação de desenquadramento com o custo do mês seguinte (180). Limiar de corte deste ciclo: RICE de pelo menos 370; acima dele a iniciativa entra na fila do ciclo, abaixo espera a próxima rodada de pontuação, sem entrar por entusiasmo informal. Recalcular qualquer número pede registro nesta seção com motivo, para a ordenação não mudar em silêncio.
+
+### OKR do ciclo
+
+Objetivo: MEI enxergando DAS, dívida, teto e caixa antes de o problema virar exclusão, com o número certo no mês certo.
+Resultados-chave: (1) linha de base hoje, painel com DAS, dívidas, teto e caixa entregue, sem alerta de aproximação do teto com projeção; meta, alerta entregue com a conta aberta e teste cobrindo o mês do estouro. (2) linha de base hoje, nenhum lembrete fora do painel; meta, lembrete no aparelho funcionando sem dado fiscal saindo dele, provado por teste. (3) linha de base hoje, zero iniciativas acima do corte RICE entregues; meta, as três primeiras da ordenação entregues com CI verde e valores fiscais editáveis mantidos.
+Nenhum KR promete MEI adimplente ou exclusão evitada: sem coleta, mede-se alerta entregue e dado guardado com o dono. Fonte do método: Doerr, Measure What Matters, sobre objetivos e resultados-chave.
+
+### Mapeamento de histórias do usuário
+
+Mapa de histórias (story mapping) deste produto, lido da esquerda para a direita na ordem em que a pessoa vive a tarefa. Espinha dorsal, as atividades em sequência: vender no mês e lançar o caixa, conferir o DAS e as dívidas, vigiar a distância do teto, fechar o mês sabendo o que sobrou e decidir o preço do mês seguinte. Fonte do método: Patton, User Story Mapping.
+
+Esqueleto andante, a primeira fatia horizontal que atravessa a espinha inteira e já entrega valor de ponta a ponta: painel do mês com DAS, dívidas, teto e caixa juntos, porque é a menor visão que já mostra o rombo antes dele virar exclusão.
+Fatias seguintes, em ordem de liberação e sempre cortando a espinha inteira em vez de aprofundar um ponto só: a fatia seguinte fecha o mês com histórico e alerta de aproximação do teto; depois vêm lembrete fora do painel e exportação para o contador, que trabalham sobre meses já fechados. História nova entra no mapa na atividade certa antes de entrar na fila, para nenhuma funcionalidade nascer fora da jornada de quem usa.
